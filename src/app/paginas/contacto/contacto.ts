@@ -18,42 +18,36 @@ export class Contacto {
     private meta: Meta,
     private title: Title
   ) {
-    /* ✅ TITLE */
-    this.title.setTitle('SPACEALL | Contacto e Suporte Corporativo');
+    this.title.setTitle('SPACEALL | Contacto');
 
-    /* ✅ META DESCRIPTION */
     this.meta.addTag({
       name: 'description',
-      content: 'Fale com a SPACEALL sobre rede privada empresarial, ENaaS, AngolanVPN, Multi-homing BGP e SPACEALL Edge Box em Angola.'
+      content: 'Fale com a SPACEALL sobre as nossas marcas, parcerias ou novos projetos.'
     });
 
-    /* ✅ KEYWORDS */
     this.meta.addTag({
       name: 'keywords',
-      content: 'Contacto SPACEALL, rede privada, ENaaS, AngolanVPN, Edge Box, conectividade empresarial, Angola'
+      content: 'Contacto SPACEALL, Fluxo Digital, AngolanVPN, Vextn, Operativuz, parcerias'
     });
 
-    /* ✅ ROBOTS */
     this.meta.addTag({
       name: 'robots',
       content: 'index, follow'
     });
 
-    /* ✅ AUTHOR */
     this.meta.addTag({
       name: 'author',
       content: 'SPACEALL'
     });
 
-    /* ✅ OPEN GRAPH */
     this.meta.addTag({
       property: 'og:title',
-      content: 'SPACEALL | Contacto e Suporte Corporativo'
+      content: 'SPACEALL | Contacto'
     });
 
     this.meta.addTag({
       property: 'og:description',
-      content: 'Fale com a SPACEALL sobre redes privadas, ENaaS, AngolanVPN e conectividade empresarial em Angola.'
+      content: 'Entre em contacto com a SPACEALL. Respondemos com atenção.'
     });
 
     this.meta.addTag({
@@ -71,7 +65,6 @@ export class Contacto {
       content: 'https://spaceall.net/contacto'
     });
 
-    /* ✅ TWITTER CARD */
     this.meta.addTag({
       name: 'twitter:card',
       content: 'summary_large_image'
@@ -79,19 +72,18 @@ export class Contacto {
 
     this.meta.addTag({
       name: 'twitter:title',
-      content: 'SPACEALL | Contacto e Suporte Corporativo'
+      content: 'SPACEALL | Contacto'
     });
 
     this.meta.addTag({
       name: 'twitter:description',
-      content: 'Contacte a SPACEALL para avaliar a ligação entre filiais, utilizadores e cloud da sua organização.'
+      content: 'Fale connosco sobre marcas, parcerias ou projetos.'
     });
 
     this.meta.addTag({
       name: 'twitter:image',
       content: 'https://spaceall.net/img/contacto-banner.jpg'
     });
-
   }
 
 }

@@ -1,37 +1,30 @@
 import { afterNextRender, Component, DestroyRef, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-hero',
-  imports: [RouterLink],
+  imports: [],
   templateUrl: './hero.html',
   styleUrl: './hero.css'
 })
 export class Hero {
   readonly messages = [
     {
-      title: 'A sua rede privada, sobre qualquer ligação.',
-      prefix: 'A sua rede privada, sobre qualquer ',
-      highlight: 'ligação',
-      suffix: '.',
-      promise: 'Ligue filiais e infraestruturas com total independência de operadora.',
-      description: 'Construa caminhos privados, seguros e resilientes unindo fibra, rede móvel ou satélite, sem o custo proibitivo nem a burocracia de circuitos dedicados tradicionais.'
-    },
-    {
-      title: 'A sua infraestrutura corporativa, pronta em minutos.',
-      prefix: 'A sua ',
+      prefix: 'A inteligência começa na ',
       highlight: 'infraestrutura',
-      suffix: ' corporativa, pronta em minutos.',
-      promise: 'Elimine a complexidade de redes legadas e processos lentos.',
-      description: 'Interligue filiais, datacenters e a Clouds2Africa numa malha overlay L3 privada e gerida por software, ativada instantaneamente sem necessidade de IPs fixos ou configurações manuais.'
+      suffix: '.',
+      description: 'Construímos as bases silenciosas onde os dados ganham sentido e o futuro toma forma.'
     },
     {
-      title: 'Conectividade soberana, sem pontos de falha.',
-      prefix: '',
-      highlight: 'Conectividade',
-      suffix: ' soberana, sem pontos de falha.',
-      promise: 'Garanta alta disponibilidade para as operações mais críticas da sua empresa.',
-      description: 'Obtenha redundância Multi-Homing automática e controlo absoluto sobre as rotas de saída da sua internet, com IP Angolano Soberano e proteção Zero-Trust para equipas distribuídas.'
+      prefix: 'Dados são matéria-prima de ',
+      highlight: 'possibilidade',
+      suffix: '.',
+      description: 'Não os guardamos apenas. Damos-lhes caminho, contexto e direção.'
+    },
+    {
+      prefix: 'Desenhamos sistemas para um amanhã ',
+      highlight: 'aberto',
+      suffix: '.',
+      description: 'Tecnologia como estrutura. Visão como método. O resto é consequência.'
     }
   ];
 

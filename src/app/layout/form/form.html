@@ -4,20 +4,19 @@
         <div class="form-header uk-text-center uk-margin-large-bottom">
             <p class="texto-fundo">FALE COM A SPACEALL</p>
             <h1 class="texto-5 uk-margin-small-top uk-margin-small-bottom">
-                Desenhe uma rede que acompanha a sua operação.
+                Vamos conversar?
             </h1>
             <p class="section-subheading">
-                Partilhe os locais, utilizadores e sistemas que precisa de ligar. A nossa equipa poderá avaliar o
-                cenário e preparar uma proposta adequada à sua operação.
+                Seja sobre uma das nossas marcas, uma parceria ou um novo projeto, deixe-nos uma mensagem. Respondemos com atenção.
             </p>
         </div>
 
         <div class="uk-card uk-card-body configurator-card form-card-wrapper">
             <div class="step-header uk-margin-medium-bottom">
-                <span class="step-badge">CONTACTO COMERCIAL &amp; TÉCNICO</span>
-                <h2 class="step-title">Dados da sua Operação</h2>
+                <span class="step-badge">CONTACTO</span>
+                <h2 class="step-title">A sua mensagem</h2>
                 <p class="step-description">
-                    Preencha os dados abaixo para que a nossa equipa de engenharia avalie o seu cenário e entre em contacto.
+                    Preencha os dados abaixo e a nossa equipa entra em contacto consigo.
                 </p>
             </div>
 
@@ -39,9 +38,9 @@
 
                 <div class="form-row">
                     <div class="form-group half-width">
-                        <label class="form-label" for="company_name">Empresa *</label>
+                        <label class="form-label" for="company_name">Organização *</label>
                         <input type="text" id="company_name" class="uk-input dark-input" formControlName="company_name"
-                            placeholder="Ex: Grupo Empresarial ABC, Lda" required>
+                            placeholder="Nome da organização" required>
                     </div>
 
                     <div class="form-group half-width">
@@ -59,28 +58,15 @@
                     </div>
 
                     <div class="form-group half-width">
-                        <label class="form-label" for="challenge">Desafio *</label>
+                        <label class="form-label" for="challenge">Assunto *</label>
                         <select id="challenge" class="uk-select dark-select" formControlName="challenge" required>
                             <option value="" disabled>Selecione uma opção</option>
-                            <option value="mesh_branches">Preciso de interligar as minhas filiais e servidores de
-                                forma privada</option>
-                            <option value="eliminate_mpls">Eliminar a dependência de circuitos dedicados / VPNs
-                                tradicionais instáveis</option>
-                            <option value="multi_asn_egress">Adicionar redundância Multi-ASN sem contratar novos
-                                links físicos</option>
-                            <option value="vpn_remote">Preciso de acesso remoto seguro para a equipa (com IP
-                                angolano)</option>
-                            <option value="cloud_hybrid_mesh">Criar uma rede híbrida (On-Premises + Cloud +
-                                Datacenters)</option>
-                            <option value="technical_proposal">Solicitar proposta comercial</option>
+                            <option value="fluxo_digital">Fluxo Digital (cloud, hosting, domínios)</option>
+                            <option value="angolanvpn">AngolanVPN (conectividade segura)</option>
+                            <option value="vextn">Vextn (redes privadas)</option>
+                            <option value="operativuz">Operativuz (arrendamento)</option>
+                            <option value="parceria">Parceria ou proposta</option>
                             <option value="outro">Outro assunto</option>
-                            <!-- Serviços Complementares: DR, Backup & Armazenamento -->
-                            <option value="dr_tunnels">Túneis privados para Disaster Recovery (Veeam, Acronis, etc.)
-                            </option>
-                            <option value="backup_site_cloud">Implementar Backup automatizado (Site-to-Site ou
-                                Site-to-Cloud)</option>
-                            <option value="sovereign_storage">Armazenamento Remoto Soberano (Object &amp; Block Storage S3)
-                            </option>
                         </select>
                     </div>
                 </div>
@@ -88,15 +74,15 @@
                 <div class="form-group full-width uk-margin-small-top">
                     <label class="form-label" for="message">Mensagem (Opcional)</label>
                     <textarea id="message" rows="5" class="uk-textarea dark-textarea" formControlName="message"
-                        placeholder="Descreva os locais, número de filiais, sistemas ou requisitos específicos da sua operação..."></textarea>
+                        placeholder="Escreva aqui a sua mensagem..."></textarea>
                 </div>
 
                 <div class="step-actions uk-margin-large-top uk-flex uk-flex-between uk-flex-middle">
                     <span class="step-summary-hint">
-                        Faturação local <strong>100% em Kwanzas (AOA)</strong> sem risco cambial.
+                        Respondemos o mais breve possível.
                     </span>
                     <button type="submit" class="uk-button uk-border-pill botao-verde submit-button">
-                        Solicitar contacto comercial <span uk-icon="arrow-right" class="uk-margin-small-left"></span>
+                        Enviar mensagem <span uk-icon="arrow-right" class="uk-margin-small-left"></span>
                     </button>
                 </div>
 

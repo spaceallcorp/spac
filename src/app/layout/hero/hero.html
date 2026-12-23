@@ -1,9 +1,8 @@
-<section class="hero-background uk-height-viewport uk-panel uk-flex uk-flex-center uk-flex-middle"
-    aria-label="SPACEALL Private Network">
+<section class="hero-background uk-panel uk-flex uk-flex-center uk-flex-middle" aria-label="SPACEALL Group">
     <div class="uk-container uk-text-center hero-content">
-        <p class="hero-eyebrow"></p>
+        <p class="hero-eyebrow">SPACEALL</p>
         <div class="hero-copy-rotator" aria-live="polite" aria-atomic="true">
-            @for (message of messages; track message.title; let i = $index) {
+            @for (message of messages; track message.description; let i = $index) {
                 <div class="hero-message"
                     [class.is-current]="currentMessage() === i"
                     [class.is-previous]="previousMessage() === i"
@@ -15,8 +14,26 @@
                 </div>
             }
         </div>
-        <a class="uk-button uk-border-pill uk-button-large botao-verde" routerLink="/desenhe-sua-ligacao">
-            Desenhe sua ligação <span class="uk-margin-small-left" uk-icon="icon: arrow-right" aria-hidden="true"></span>
-        </a>
+
+        <div class="brand-squares" aria-label="Marcas do grupo">
+            <a class="brand-square" href="https://fluxo-digital.com" target="_blank" rel="noopener noreferrer" aria-label="Fluxo Digital">
+                <span class="brand-logo-wrap">
+                    <img class="brand-logo" src="/img/marcas/fluxo-digital.png" alt="Fluxo Digital" loading="eager">
+                </span>
+                <span class="brand-square-name">Fluxo Digital</span>
+            </a>
+            <a class="brand-square" href="https://angolanvpn.com" target="_blank" rel="noopener noreferrer" aria-label="AngolanVPN">
+                <span class="brand-logo-wrap">
+                    <img class="brand-logo" src="/img/marcas/angolanvpn.png" alt="AngolanVPN" loading="eager">
+                </span>
+                <span class="brand-square-name">AngolanVPN</span>
+            </a>
+            <a class="brand-square" href="https://vextn.com" target="_blank" rel="noopener noreferrer" aria-label="Vextn">
+                <span class="brand-logo-wrap">
+                    <img class="brand-logo" src="/img/marcas/vextn.svg" alt="Vextn" loading="eager">
+                </span>
+                <span class="brand-square-name">Vextn</span>
+            </a>
+        </div>
     </div>
 </section>

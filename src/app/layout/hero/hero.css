@@ -90,8 +90,12 @@
 .hero-content {
   position: relative;
   z-index: 1;
-  max-width: 900px;
-  padding-block: 80px;
+  max-width: 980px;
+  padding-block: 84px 64px;
+}
+
+.hero-background {
+  min-height: 100vh;
 }
 
 .hero-copy-rotator {
@@ -251,6 +255,88 @@
 
 .botao-verde:hover [uk-icon] {
   transform: translateX(4px);
+}
+
+.brand-squares {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 240px));
+  justify-content: center;
+  gap: 22px;
+  margin: 34px auto 0;
+}
+
+.brand-square {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 210px;
+  padding: 28px 22px;
+  border: 1px solid rgba(166, 230, 90, 0.28);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 28px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  text-decoration: none !important;
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease, background-color 220ms ease;
+}
+
+.brand-square:hover,
+.brand-square:focus-visible {
+  transform: translateY(-6px);
+  border-color: rgba(196, 255, 119, 0.72);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 16px 34px rgba(0, 0, 0, 0.36), 0 0 24px rgba(118, 185, 28, 0.18);
+}
+
+.brand-logo-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 86px;
+}
+
+.brand-logo {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 74px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+}
+
+.brand-square-name {
+  color: #dfe8d8;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 959px) {
+  .brand-squares {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .brand-square {
+    min-height: 170px;
+    padding: 22px 14px;
+  }
+  .brand-logo {
+    max-height: 58px;
+  }
+}
+
+@media (max-width: 639px) {
+  .brand-squares {
+    grid-template-columns: 1fr;
+    max-width: 320px;
+  }
+  .brand-square {
+    min-height: 150px;
+  }
 }
 
 .uk-section {

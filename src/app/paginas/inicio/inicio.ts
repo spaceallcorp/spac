@@ -1,17 +1,13 @@
 import { Component } from '@angular/core';
-import { NgOptimizedImage } from '@angular/common';
 import { Meta, Title } from '@angular/platform-browser';
 import { Menu } from '../../layout/menu/menu';
 import { Hero } from '../../layout/hero/hero';
-import { Form } from '../../layout/form/form';
 import { Rodape } from '../../layout/rodape/rodape';
-import { RouterLink } from "@angular/router";
 
 @Component({
   selector: 'app-inicio',
   imports: [
-    Menu, Hero, Form, Rodape, NgOptimizedImage,
-    RouterLink
+    Menu, Hero, Rodape
   ],
   templateUrl: './inicio.html',
   styleUrl: './inicio.css'
@@ -22,42 +18,36 @@ export class Inicio {
     private meta: Meta,
     private title: Title
   ) {
-    /* ✅ TITLE */
-    this.title.setTitle('SPACEALL | Rede Privada Empresarial, ENaaS e AngolanVPN em Angola');
+    this.title.setTitle('SPACEALL | Inteligência. Dados. Infraestruturas.');
 
-    /* ✅ META DESCRIPTION */
     this.meta.addTag({
       name: 'description',
-      content: 'A SPACEALL liga filiais, utilizadores e cloud sobre redes existentes com uma rede privada overlay, Zero-Trust, Multi-homing BGP, ENaaS e AngolanVPN.'
+      content: 'Um manifesto sobre inteligência, dados e infraestruturas. A pensar o futuro.'
     });
 
-    /* ✅ KEYWORDS */
     this.meta.addTag({
       name: 'keywords',
-      content: 'SPACEALL Private Network, SPACEALL ENaaS, AngolanVPN, SPACEALL Business VPN, SPACEALL Edge Box, redes privadas empresariais, Multi-homing BGP, Angola'
+      content: 'SPACEALL, inteligência, dados, infraestruturas, futuro, tecnologia'
     });
 
-    /* ✅ ROBOTS */
     this.meta.addTag({
       name: 'robots',
       content: 'index, follow'
     });
 
-    /* ✅ AUTHOR */
     this.meta.addTag({
       name: 'author',
       content: 'SPACEALL'
     });
 
-    /* ✅ OPEN GRAPH */
     this.meta.addTag({
       property: 'og:title',
-      content: 'SPACEALL | Rede Privada Empresarial, ENaaS e AngolanVPN em Angola'
+      content: 'SPACEALL | Inteligência. Dados. Infraestruturas.'
     });
 
     this.meta.addTag({
       property: 'og:description',
-      content: 'Redes privadas sobre qualquer ligação: SPACEALL Private Network, ENaaS e AngolanVPN para empresas e equipas em Angola.'
+      content: 'Um manifesto sobre inteligência, dados e infraestruturas. A pensar o futuro.'
     });
 
     this.meta.addTag({
@@ -75,7 +65,6 @@ export class Inicio {
       content: 'https://spaceall.net/'
     });
 
-    /* ✅ TWITTER CARD */
     this.meta.addTag({
       name: 'twitter:card',
       content: 'summary_large_image'
@@ -83,19 +72,18 @@ export class Inicio {
 
     this.meta.addTag({
       name: 'twitter:title',
-      content: 'SPACEALL | Rede Privada Empresarial, ENaaS e AngolanVPN em Angola'
+      content: 'SPACEALL | Inteligência. Dados. Infraestruturas.'
     });
 
     this.meta.addTag({
       name: 'twitter:description',
-      content: 'Ligue filiais, datacenters e utilizadores através da SPACEALL Private Network, SPACEALL ENaaS e AngolanVPN.'
+      content: 'Um manifesto sobre inteligência, dados e infraestruturas.'
     });
 
     this.meta.addTag({
       name: 'twitter:image',
       content: 'https://spaceall.net/images/cover-spaceall.jpg'
     });
-
   }
 
 }

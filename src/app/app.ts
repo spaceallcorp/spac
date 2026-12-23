@@ -10,7 +10,7 @@ import { filter } from 'rxjs/operators';
   styleUrl: './app.css'
 })
 export class App implements OnInit {
-  protected readonly title = signal('spaceallnet');
+  protected readonly title = signal('spaceall');
 
   constructor(
     private router: Router,

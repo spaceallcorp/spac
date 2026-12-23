@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 72" role="img" aria-label="vextn">
+  <defs>
+    <style>
+      .word { font: 600 44px 'Rubik', 'Inter', Arial, sans-serif; fill: #F2F5EF; letter-spacing: 0.5px; }
+    </style>
+  </defs>
+  <!-- V mark (from vextn brand) -->
+  <g transform="translate(0,8) scale(0.875)">
+    <rect width="64" height="64" rx="16" fill="#1A211C"/>
+    <path d="M16.5 16.5C15.9 16.5 15.5 17.1 15.7 17.7L25.8 45.2C26.7 47.6 29.0 49.2 31.6 49.2H32.4C35.0 49.2 37.3 47.6 38.2 45.2L48.3 17.7C48.5 17.1 48.1 16.5 47.5 16.5H41.3C40.4 16.5 39.6 17.1 39.3 17.9L32.8 36.8C32.5 37.6 31.5 37.6 31.2 36.8L24.7 17.9C24.4 17.1 23.6 16.5 22.7 16.5H16.5Z" fill="#7ED856"/>
+  </g>
+  <text class="word" x="72" y="47">vextn</text>
+</svg>

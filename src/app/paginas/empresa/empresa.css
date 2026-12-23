@@ -46,6 +46,27 @@
     align-items: center;
 }
 
+:host .brand-detail-card .brand-visit-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    color: #c4ff77;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+:host .brand-detail-card .brand-visit-link:hover,
+:host .brand-detail-card .brand-visit-link:focus-visible {
+    color: #eaffcf;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+:host .brand-detail-card .pillar-description {
+    flex: 1;
+}
+
 :host .botao-secundario {
     display: inline-flex;
     align-items: center;

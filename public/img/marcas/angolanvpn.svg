@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 90" role="img" aria-label="AngolanVPN">
+  <defs>
+    <style>
+      .w{font:700 52px 'Barlow', Arial, sans-serif; fill:#ffffff;}
+      .g{fill:#76b91c;}
+    </style>
+  </defs>
+  <g transform="translate(10,18)">
+    <path class="g" d="M22 0 L44 10 L44 34 C44 48 34 58 22 64 C10 58 0 48 0 34 L0 10 Z"/>
+    <path d="M22 14 L30 30 L26 30 L26 42 L14 26 L20 26 Z" fill="#0b0f0a"/>
+  </g>
+  <text class="w" x="72" y="58">Angolan<tspan class="g">VPN</tspan></text>
+</svg>
