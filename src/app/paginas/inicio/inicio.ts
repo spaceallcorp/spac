@@ -35,19 +35,21 @@ export interface PilarAbordagem {
   descricao: string;
 }
 
-export interface ProjetoOperacao {
-  dominio: string;
+export interface ProjetoArea {
   categoria: string;
   nome: string;
-  estado: string;
-  descricao: string;
+  numero: string;
+  unidade?: string;
+  resumo: string;
   detalhe?: string;
+  status: string;
   statusTag: 'operacao' | 'construcao' | 'beta' | 'expansao';
 }
 
-export interface PilhaOperacao {
+export interface AreaProjeto {
   nome: string;
-  projetos: ProjetoOperacao[];
+  tagline: string;
+  projetos: ProjetoArea[];
 }
 
 @Component({
@@ -138,77 +140,78 @@ export class Inicio {
     }
   ];
 
-  readonly software: ProjetoOperacao[] = [
+  readonly areasProjeto: AreaProjeto[] = [
     {
-      dominio: 'Software — Inteligência e Dados',
-      categoria: 'Comunicação off-grid',
-      nome: 'Projecto COMSigma-OS',
-      estado: 'Fase beta',
-      descricao: 'Sistemas de comunicação off-grid com encriptação de nível militar.',
-      statusTag: 'beta'
-    }
-  ];
-
-  readonly pilhasInfra: PilhaOperacao[] = [
-    {
-      nome: 'Computação',
+      nome: 'Software',
+      tagline: 'Inteligência e Dados',
       projetos: [
         {
-          dominio: 'Edge DataCenters',
-          categoria: 'Edge',
-          nome: 'Projecto spac-edc-la01',
-          estado: 'Em construção',
-          descricao: 'Data center edge junto à origem dos dados, em Morro Bento.',
-          detalhe: 'Parceiro: Envictus Networks',
-          statusTag: 'construcao'
+          categoria: 'Comunicação',
+          nome: 'COMSigma-OS',
+          numero: 'B',
+          unidade: 'beta',
+          status: 'Em fase beta',
+          statusTag: 'beta',
+          resumo: 'Sistemas de comunicação off-grid com encriptação de nível militar.',
+          detalhe: 'Software — Inteligência e Dados'
         }
       ]
     },
     {
-      nome: 'Rede',
+      nome: 'Infraestrutura',
+      tagline: 'Computação · Rede · Acesso',
       projetos: [
         {
-          dominio: 'vextn',
-          categoria: 'Redes privadas',
-          nome: 'Projecto vextn',
-          estado: 'Em operação',
-          descricao: 'Nós luanda01 e luanda02 em operação; luanda03 em construção.',
-          statusTag: 'operacao'
+          categoria: 'Computação',
+          nome: 'Edge DataCenters — spac-edc-la01',
+          numero: '01',
+          unidade: 'site edge',
+          status: 'Em construção',
+          statusTag: 'construcao',
+          resumo: 'Data center edge junto à origem dos dados, em Morro Bento.',
+          detalhe: 'Parceiro: Envictus Networks'
         },
         {
-          dominio: 'AngolanVPN',
-          categoria: 'Acesso remoto',
-          nome: 'Projecto AngolanVPN',
-          estado: 'Em operação',
-          descricao: '+500 utilizadores em mais de 10 países.',
-          statusTag: 'operacao'
-        }
-      ]
-    },
-    {
-      nome: 'Acesso',
-      projetos: [
+          categoria: 'Rede',
+          nome: 'vextn',
+          numero: '02/03',
+          unidade: 'nós em operação',
+          status: 'Em operação',
+          statusTag: 'operacao',
+          resumo: 'Nós luanda01 e luanda02 em operação; luanda03 em construção.'
+        },
         {
-          dominio: 'SpaceallID',
-          categoria: 'Redes mesh',
-          nome: 'Projecto SpaceallID',
-          estado: 'Em expansão',
-          descricao: 'Operadora global de redes mesh com subscrição única e múltiplos serviços.',
-          detalhe: 'Spaceall Text · Spaceall Vision · Spaceall Talk — mais de 14 km de cobertura em Luanda e em expansão.',
-          statusTag: 'expansao'
+          categoria: 'Rede',
+          nome: 'AngolanVPN',
+          numero: '+500',
+          unidade: 'utilizadores',
+          status: 'Em operação',
+          statusTag: 'operacao',
+          resumo: 'Usuários em mais de 10 países.'
+        },
+        {
+          categoria: 'Acesso',
+          nome: 'SpaceallID',
+          numero: '+14 km',
+          unidade: 'cobertura',
+          status: 'Em expansão',
+          statusTag: 'expansao',
+          resumo: 'Redes mesh com subscrição única e múltiplos serviços.',
+          detalhe: 'Spaceall Text · Spaceall Vision · Spaceall Talk — mais de 14 km de cobertura em Luanda e em expansão.'
         }
       ]
     }
   ];
 
-  readonly unidadesNegocio: ProjetoOperacao[] = [
+  readonly unidadesNegocio: ProjetoArea[] = [
     {
-      dominio: 'Unidade de Negócio',
       categoria: 'Desenvolvimento & Web Hosting',
       nome: 'Fluxodigital',
-      estado: '',
-      descricao: 'Desenvolvimento de software e web hosting.',
-      statusTag: 'operacao'
+      numero: '01',
+      unidade: 'unidade',
+      status: '',
+      statusTag: 'operacao',
+      resumo: 'Desenvolvimento de software e web hosting.'
     }
   ];
 

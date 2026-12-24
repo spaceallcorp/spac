@@ -16,7 +16,7 @@
 
   <!-- 01 / ECOSSISTEMA — Marcas em Grande Escala -->
   <section id="marcas" class="brands-section" aria-labelledby="marcas-heading">
-    <div class="page-container">
+    <div class="container-wide">
       <div class="section-header">
         <div class="section-heading">
           <p class="section-kicker"><span class="kicker-index">01</span> / Ecossistema</p>
@@ -213,74 +213,78 @@
     </div>
   </section>
 
-  <!-- 03 / OPERAÇÃO — Estado dos projectos -->
+  <!-- 03 / OPERAÇÃO — Engenharia Omnidirecional -->
   <section id="operacao" class="oper-section" aria-labelledby="oper-heading">
-    <div class="page-container">
+    <div class="container-wide">
       <div class="section-header">
         <div class="section-heading">
           <p class="section-kicker"><span class="kicker-index">03</span> / Operação</p>
-          <h2 id="oper-heading" class="section-title">Estado dos projectos.</h2>
+          <h2 id="oper-heading" class="section-title">Engenharia Omnidirecional</h2>
         </div>
         <p class="section-lead">
-          O que já opera, o que está em construção e o que se expande — um panorama vivo da nossa ação.
+          Do software à infraestrutura física — o estado vivo dos nossos projetos, por área, categoria e resultado.
         </p>
       </div>
 
-      <div class="oper-software">
-        <div class="oper-pillar oper-pillar--software">
-          <span class="oper-pillar-tag">Software</span>
-          <h3 class="oper-pillar-title">Inteligência e Dados</h3>
-          @for (proj of software; track proj.nome) {
-            <div class="oper-item">
-              <div class="oper-item-head">
-                <span class="oper-item-name">{{ proj.nome }}</span>
-                <span class="oper-status oper-status--beta">• {{ proj.estado }}</span>
-              </div>
-              <p class="oper-item-desc">{{ proj.descricao }}</p>
+      <div class="oper-grid">
+        @for (area of areasProjeto; track area.nome) {
+          <div class="oper-area">
+            <div class="oper-area-head">
+              <span class="oper-area-name">{{ area.nome }}</span>
+              <span class="oper-area-tagline">{{ area.tagline }}</span>
             </div>
-          }
-        </div>
-      </div>
 
-      <div class="oper-pilhas">
-        @for (pilha of pilhasInfra; track pilha.nome) {
-          <div class="oper-pillar">
-            <span class="oper-pillar-tag">Infraestrutura · {{ pilha.nome }}</span>
-            @for (proj of pilha.projetos; track proj.nome) {
-              <div class="oper-item">
-                <div class="oper-item-head">
-                  <span class="oper-item-name">{{ proj.nome }}</span>
-                  <span class="oper-status oper-status--{{ proj.statusTag }}">• {{ proj.estado }}</span>
-                </div>
-                <p class="oper-item-desc">
-                  {{ proj.descricao }}
-                  @if (proj.detalhe) {
-                    <span class="oper-item-detail">{{ proj.detalhe }}</span>
-                  }
-                </p>
-              </div>
-            }
+            <div class="oper-items">
+              @for (proj of area.projetos; track proj.nome) {
+                <article class="oper-item">
+                  <div class="oper-result">
+                    <span class="oper-result-num">{{ proj.numero }}</span>
+                    <span class="oper-result-unit">{{ proj.unidade }}</span>
+                    <span class="oper-status oper-status--{{ proj.statusTag }}">• {{ proj.status }}</span>
+                  </div>
+                  <span class="oper-categoria">{{ proj.categoria }}</span>
+                  <h3 class="oper-nome">{{ proj.nome }}</h3>
+                  <p class="oper-resumo">
+                    {{ proj.resumo }}
+                    @if (proj.detalhe) {
+                      <span class="oper-item-detail">{{ proj.detalhe }}</span>
+                    }
+                  </p>
+                </article>
+              }
+            </div>
           </div>
         }
       </div>
 
       <div class="oper-unidades">
-        <div class="oper-pillar">
-          <span class="oper-pillar-tag">Unidades de Negócio</span>
-          @for (un of unidadesNegocio; track un.nome) {
-            <div class="oper-item">
-              <div class="oper-item-head">
-                <span class="oper-item-name">{{ un.nome }}</span>
-              </div>
-              <p class="oper-item-desc">{{ un.descricao }}</p>
-            </div>
-          }
+        <div class="oper-area">
+          <div class="oper-area-head">
+            <span class="oper-area-name">Unidades de Negócio</span>
+            <span class="oper-area-tagline">Operação estruturada</span>
+          </div>
+          <div class="oper-items">
+            @for (un of unidadesNegocio; track un.nome) {
+              <article class="oper-item">
+                <div class="oper-result">
+                  <span class="oper-result-num">{{ un.numero }}</span>
+                  <span class="oper-result-unit">{{ un.unidade }}</span>
+                </div>
+                <span class="oper-categoria">{{ un.categoria }}</span>
+                <h3 class="oper-nome">{{ un.nome }}</h3>
+                <p class="oper-resumo">{{ un.resumo }}</p>
+              </article>
+            }
+          </div>
         </div>
       </div>
 
       <div class="oper-parceiros">
-        <div class="oper-pillar">
-          <span class="oper-pillar-tag">Parceiros</span>
+        <div class="oper-area">
+          <div class="oper-area-head">
+            <span class="oper-area-name">Parceiros</span>
+            <span class="oper-area-tagline">Colaboração estratégica</span>
+          </div>
           <div class="oper-parceria-list">
             @for (par of parceiros; track par) {
               <span class="oper-parceria">{{ par }}</span>

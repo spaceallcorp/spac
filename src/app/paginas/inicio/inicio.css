@@ -15,6 +15,12 @@
   padding-inline: clamp(20px, 4vw, 40px);
 }
 
+/* Wide container — maior amplitude com margens laterais, sem caixa estreita */
+.container-wide {
+  margin: 0;
+  padding-inline: clamp(16px, 3.5vw, 52px);
+}
+
 /* Telemetry strip */
 .telemetry-strip {
   border-bottom: 1px solid var(--line);
@@ -132,8 +138,8 @@
 
 .brands-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(16px, 2vw, 24px);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 20px);
 }
 
 .brand-card {
@@ -847,58 +853,55 @@
   scroll-margin-top: 72px;
 }
 
-.oper-software {
-  margin-bottom: clamp(24px, 3vw, 36px);
-}
-
-.oper-pilhas {
+.oper-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1px;
   margin-bottom: clamp(24px, 3vw, 36px);
   border: 1px solid var(--line);
   background: var(--line);
 }
 
-.oper-pillar {
+.oper-area {
   min-width: 0;
   background: var(--void);
-  transition: background-color 320ms ease;
 }
 
-.oper-pillar:hover {
+.oper-area-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--line);
   background: var(--graphite);
 }
 
-.oper-pillar-tag {
-  display: block;
-  padding: 18px 20px;
-  border-bottom: 1px solid var(--line);
+.oper-area-name {
+  color: var(--text);
+  font-family: var(--display);
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.oper-area-tagline {
   color: var(--faint);
   font-family: var(--mono);
   font-size: 0.66rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
-.oper-pillar--software {
-  border: 1px solid var(--line);
-}
-
-.oper-pillar-title {
-  margin: 0;
-  padding: 20px 20px 0;
-  color: var(--text);
-  font-family: var(--display);
-  font-size: clamp(1.6rem, 2.4vw, 2rem);
-  font-weight: 600;
-  letter-spacing: 0.005em;
-  line-height: 1;
-  text-transform: uppercase;
+.oper-items {
+  padding: 0;
 }
 
 .oper-item {
+  display: flex;
+  flex-direction: column;
   padding: 20px;
   border-bottom: 1px solid var(--line);
 }
@@ -907,24 +910,33 @@
   border-bottom: none;
 }
 
-.oper-item-head {
+.oper-result {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 6px 16px;
-  margin-bottom: 10px;
+  gap: 6px 12px;
+  margin-bottom: 16px;
 }
 
-.oper-item-name {
-  color: var(--text);
+.oper-result-num {
+  color: var(--acid);
   font-family: var(--display);
-  font-size: 1.15rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
+  font-size: clamp(2.4rem, 3.6vw, 3.6rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.oper-result-unit {
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .oper-status {
+  margin-left: auto;
   font-family: var(--mono);
   font-size: 0.62rem;
   letter-spacing: 0.12em;
@@ -948,7 +960,27 @@
   color: var(--acid-dim);
 }
 
-.oper-item-desc {
+.oper-categoria {
+  margin-bottom: 8px;
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.oper-nome {
+  margin: 0 0 10px;
+  color: var(--text);
+  font-family: var(--display);
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.oper-resumo {
   margin: 0;
   color: var(--muted);
   font-size: 0.92rem;
@@ -965,15 +997,23 @@
 
 .oper-unidades {
   margin-bottom: clamp(24px, 3vw, 36px);
+  border: 1px solid var(--line);
+  background: var(--void);
 }
 
-.oper-unidades .oper-pillar {
-  border: 1px solid var(--line);
+.oper-unidades .oper-area-head {
+  background: var(--void);
+  border-bottom: 0;
 }
 
 .oper-parceiros {
   border: 1px solid var(--line);
   background: var(--void);
+}
+
+.oper-parceiros .oper-area-head {
+  background: var(--void);
+  border-bottom: 0;
 }
 
 .oper-parceria-list {
@@ -992,12 +1032,6 @@
   font-size: 0.72rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-}
-
-@media (max-width: 959px) {
-  .oper-pilhas {
-    grid-template-columns: 1fr;
-  }
 }
 
 /* Responsive */
@@ -1023,6 +1057,14 @@
 
   .approach-code {
     margin-bottom: 28px;
+  }
+
+  .brands-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .oper-grid {
+    grid-template-columns: 1fr;
   }
 }
 
