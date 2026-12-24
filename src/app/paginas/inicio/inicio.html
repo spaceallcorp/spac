@@ -251,19 +251,19 @@
                     "></ng-container>
                   </div>
                   <div class="oper-body">
-                    <div class="oper-result">
-                      <span class="oper-result-num">{{ proj.numero }}</span>
-                      <span class="oper-result-unit">{{ proj.unidade }}</span>
-                      <span class="oper-status oper-status--{{ proj.statusTag }}">• {{ proj.status }}</span>
-                    </div>
-                    <span class="oper-categoria">{{ proj.categoria }}</span>
                     <h3 class="oper-nome">{{ proj.nome }}</h3>
+                    <span class="oper-categoria">{{ proj.categoria }}</span>
                     <p class="oper-resumo">
                       {{ proj.resumo }}
                       @if (proj.detalhe) {
                         <span class="oper-item-detail">{{ proj.detalhe }}</span>
                       }
                     </p>
+                    <div class="oper-result">
+                      <span class="oper-result-num">{{ proj.numero }}</span>
+                      <span class="oper-result-unit">{{ proj.unidade }}</span>
+                      <span class="oper-status oper-status--{{ proj.statusTag }}">• {{ proj.status }}</span>
+                    </div>
                   </div>
                 </article>
               }
@@ -281,13 +281,13 @@
           <div class="oper-items">
             @for (un of unidadesNegocio; track un.nome) {
               <article class="oper-item">
+                <h3 class="oper-nome">{{ un.nome }}</h3>
+                <span class="oper-categoria">{{ un.categoria }}</span>
+                <p class="oper-resumo">{{ un.resumo }}</p>
                 <div class="oper-result">
                   <span class="oper-result-num">{{ un.numero }}</span>
                   <span class="oper-result-unit">{{ un.unidade }}</span>
                 </div>
-                <span class="oper-categoria">{{ un.categoria }}</span>
-                <h3 class="oper-nome">{{ un.nome }}</h3>
-                <p class="oper-resumo">{{ un.resumo }}</p>
               </article>
             }
           </div>

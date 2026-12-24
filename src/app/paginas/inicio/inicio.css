@@ -845,7 +845,9 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: 6px 12px;
-  margin-bottom: 16px;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
 }
 
 .oper-result-num {
@@ -892,7 +894,7 @@
 }
 
 .oper-categoria {
-  margin-bottom: 8px;
+  margin-bottom: 12px;
   color: var(--faint);
   font-family: var(--mono);
   font-size: 0.66rem;
@@ -901,13 +903,13 @@
 }
 
 .oper-nome {
-  margin: 0 0 10px;
-  color: var(--text);
+  margin: 0;
+  color: var(--acid);
   font-family: var(--display);
-  font-size: clamp(1.3rem, 2vw, 1.7rem);
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  line-height: 1.05;
+  font-size: clamp(2rem, 3vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
   text-transform: uppercase;
 }
 
