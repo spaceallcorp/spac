@@ -139,7 +139,7 @@
 .brands-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(14px, 1.6vw, 20px);
+  gap: clamp(24px, 3.2vw, 44px);
 }
 
 .brand-card {
@@ -163,7 +163,7 @@
 .brand-stage {
   position: relative;
   width: 100%;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   isolation: isolate;
 }
@@ -205,8 +205,8 @@
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  aspect-ratio: 1 / 1;
-  padding: clamp(28px, 5vw, 56px);
+  aspect-ratio: 4 / 3;
+  padding: clamp(22px, 3.5vw, 40px);
   background-image:
     linear-gradient(rgba(213, 228, 219, 0.06) 1px, transparent 1px),
     linear-gradient(90deg, rgba(213, 228, 219, 0.06) 1px, transparent 1px);
@@ -263,10 +263,10 @@
 .brand-typo-word {
   color: var(--text);
   font-family: var(--display);
-  font-size: clamp(3rem, 7.4vw, 6.2rem);
+  font-size: clamp(2rem, 4.6vw, 3.6rem);
   font-weight: 700;
   letter-spacing: -0.02em;
-  line-height: 0.88;
+  line-height: 0.9;
 }
 
 .brand-typo-word em {
@@ -849,18 +849,19 @@
 }
 
 .oper-result-num {
-  color: var(--acid);
+  color: var(--text);
   font-family: var(--display);
-  font-size: clamp(2.4rem, 3.6vw, 3.6rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.05rem, 1.6vw, 1.4rem);
+  font-weight: 600;
+  letter-spacing: 0.01em;
   line-height: 1;
+  text-transform: uppercase;
 }
 
 .oper-result-unit {
   color: var(--faint);
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: 0.6rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -868,7 +869,7 @@
 .oper-status {
   margin-left: auto;
   font-family: var(--mono);
-  font-size: 0.62rem;
+  font-size: 0.6rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   white-space: nowrap;

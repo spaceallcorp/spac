@@ -36,11 +36,9 @@
               [alt]="marca.nome"
               loading="eager"
             >
-            <span class="brand-stage-tag" aria-hidden="true">M/{{ marca.codigo }}</span>
           </div>
         } @else {
           <div class="brand-stage brand-stage--typo" [style.background-color]="marca.stageBg">
-            <span class="brand-stage-tag" aria-hidden="true">M/{{ marca.codigo }}</span>
             <span class="brand-typo-kicker">{{ marca.platform }}</span>
             <span class="brand-typo-word">{{ marca.wordmarkLead }}<em>{{ marca.wordmarkTail }}</em></span>
             <span class="brand-typo-line" aria-hidden="true"></span>
