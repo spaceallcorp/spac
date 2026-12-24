@@ -10,10 +10,10 @@ import { RouterLink } from '@angular/router';
 export class Hero {
   readonly messages = [
     {
-      prefix: 'A inteligência começa na ',
-      highlight: 'infraestrutura',
-      suffix: '.',
-      description: 'Construímos as bases silenciosas onde os dados ganham sentido e o futuro toma forma.'
+      prefix: 'Construindo a vantagem estratégica de ',
+      highlight: 'Angola',
+      suffix: ' face à região e ao mundo.',
+      description: 'Engenharia omnidirecional — do sensor ao próximo, do off-grid ao global.'
     },
     {
       prefix: 'Dados são matéria-prima de ',

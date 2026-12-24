@@ -35,6 +35,21 @@ export interface PilarAbordagem {
   descricao: string;
 }
 
+export interface ProjetoOperacao {
+  dominio: string;
+  categoria: string;
+  nome: string;
+  estado: string;
+  descricao: string;
+  detalhe?: string;
+  statusTag: 'operacao' | 'construcao' | 'beta' | 'expansao';
+}
+
+export interface PilhaOperacao {
+  nome: string;
+  projetos: ProjetoOperacao[];
+}
+
 @Component({
   selector: 'app-inicio',
   imports: [Menu, Hero, Rodape, RouterLink, NgTemplateOutlet],
@@ -121,6 +136,86 @@ export class Inicio {
       titulo: 'Infraestruturas',
       descricao: 'Construímos as fundações discretas e resilientes que permitem a marcas e organizações escalar.'
     }
+  ];
+
+  readonly software: ProjetoOperacao[] = [
+    {
+      dominio: 'Software — Inteligência e Dados',
+      categoria: 'Comunicação off-grid',
+      nome: 'Projecto COMSigma-OS',
+      estado: 'Fase beta',
+      descricao: 'Sistemas de comunicação off-grid com encriptação de nível militar.',
+      statusTag: 'beta'
+    }
+  ];
+
+  readonly pilhasInfra: PilhaOperacao[] = [
+    {
+      nome: 'Computação',
+      projetos: [
+        {
+          dominio: 'Edge DataCenters',
+          categoria: 'Edge',
+          nome: 'Projecto spac-edc-la01',
+          estado: 'Em construção',
+          descricao: 'Data center edge junto à origem dos dados, em Morro Bento.',
+          detalhe: 'Parceiro: Envictus Networks',
+          statusTag: 'construcao'
+        }
+      ]
+    },
+    {
+      nome: 'Rede',
+      projetos: [
+        {
+          dominio: 'vextn',
+          categoria: 'Redes privadas',
+          nome: 'Projecto vextn',
+          estado: 'Em operação',
+          descricao: 'Nós luanda01 e luanda02 em operação; luanda03 em construção.',
+          statusTag: 'operacao'
+        },
+        {
+          dominio: 'AngolanVPN',
+          categoria: 'Acesso remoto',
+          nome: 'Projecto AngolanVPN',
+          estado: 'Em operação',
+          descricao: '+500 utilizadores em mais de 10 países.',
+          statusTag: 'operacao'
+        }
+      ]
+    },
+    {
+      nome: 'Acesso',
+      projetos: [
+        {
+          dominio: 'SpaceallID',
+          categoria: 'Redes mesh',
+          nome: 'Projecto SpaceallID',
+          estado: 'Em expansão',
+          descricao: 'Operadora global de redes mesh com subscrição única e múltiplos serviços.',
+          detalhe: 'Spaceall Text · Spaceall Vision · Spaceall Talk — mais de 14 km de cobertura em Luanda e em expansão.',
+          statusTag: 'expansao'
+        }
+      ]
+    }
+  ];
+
+  readonly unidadesNegocio: ProjetoOperacao[] = [
+    {
+      dominio: 'Unidade de Negócio',
+      categoria: 'Desenvolvimento & Web Hosting',
+      nome: 'Fluxodigital',
+      estado: '',
+      descricao: 'Desenvolvimento de software e web hosting.',
+      statusTag: 'operacao'
+    }
+  ];
+
+  readonly parceiros = [
+    'Envictus Networks',
+    'Quanto',
+    'StatusCo'
   ];
 
   constructor(

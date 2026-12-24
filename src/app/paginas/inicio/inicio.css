@@ -839,6 +839,167 @@
   color: var(--acid) !important;
 }
 
+/* 03 / Operação — Estado dos projectos */
+.oper-section {
+  padding-block: clamp(84px, 10vw, 144px);
+  border-top: 1px solid var(--line);
+  background: var(--carbon);
+  scroll-margin-top: 72px;
+}
+
+.oper-software {
+  margin-bottom: clamp(24px, 3vw, 36px);
+}
+
+.oper-pilhas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin-bottom: clamp(24px, 3vw, 36px);
+  border: 1px solid var(--line);
+  background: var(--line);
+}
+
+.oper-pillar {
+  min-width: 0;
+  background: var(--void);
+  transition: background-color 320ms ease;
+}
+
+.oper-pillar:hover {
+  background: var(--graphite);
+}
+
+.oper-pillar-tag {
+  display: block;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--line);
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.oper-pillar--software {
+  border: 1px solid var(--line);
+}
+
+.oper-pillar-title {
+  margin: 0;
+  padding: 20px 20px 0;
+  color: var(--text);
+  font-family: var(--display);
+  font-size: clamp(1.6rem, 2.4vw, 2rem);
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.oper-item {
+  padding: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.oper-item:last-child {
+  border-bottom: none;
+}
+
+.oper-item-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin-bottom: 10px;
+}
+
+.oper-item-name {
+  color: var(--text);
+  font-family: var(--display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.oper-status {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.oper-status--operacao {
+  color: var(--acid);
+}
+
+.oper-status--construcao {
+  color: #d8b26a;
+}
+
+.oper-status--beta {
+  color: #7fb4d8;
+}
+
+.oper-status--expansao {
+  color: var(--acid-dim);
+}
+
+.oper-item-desc {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.62;
+}
+
+.oper-item-detail {
+  display: block;
+  margin-top: 8px;
+  color: var(--faint);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.oper-unidades {
+  margin-bottom: clamp(24px, 3vw, 36px);
+}
+
+.oper-unidades .oper-pillar {
+  border: 1px solid var(--line);
+}
+
+.oper-parceiros {
+  border: 1px solid var(--line);
+  background: var(--void);
+}
+
+.oper-parceria-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 20px;
+}
+
+.oper-parceria {
+  padding: 10px 16px;
+  border: 1px solid var(--line-strong);
+  background: var(--graphite);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 959px) {
+  .oper-pilhas {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Responsive */
 @media (max-width: 959px) {
   .section-header {

@@ -213,12 +213,90 @@
     </div>
   </section>
 
-  <!-- 03 / ABORDAGEM -->
+  <!-- 03 / OPERAÇÃO — Estado dos projectos -->
+  <section id="operacao" class="oper-section" aria-labelledby="oper-heading">
+    <div class="page-container">
+      <div class="section-header">
+        <div class="section-heading">
+          <p class="section-kicker"><span class="kicker-index">03</span> / Operação</p>
+          <h2 id="oper-heading" class="section-title">Estado dos projectos.</h2>
+        </div>
+        <p class="section-lead">
+          O que já opera, o que está em construção e o que se expande — um panorama vivo da nossa ação.
+        </p>
+      </div>
+
+      <div class="oper-software">
+        <div class="oper-pillar oper-pillar--software">
+          <span class="oper-pillar-tag">Software</span>
+          <h3 class="oper-pillar-title">Inteligência e Dados</h3>
+          @for (proj of software; track proj.nome) {
+            <div class="oper-item">
+              <div class="oper-item-head">
+                <span class="oper-item-name">{{ proj.nome }}</span>
+                <span class="oper-status oper-status--beta">• {{ proj.estado }}</span>
+              </div>
+              <p class="oper-item-desc">{{ proj.descricao }}</p>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="oper-pilhas">
+        @for (pilha of pilhasInfra; track pilha.nome) {
+          <div class="oper-pillar">
+            <span class="oper-pillar-tag">Infraestrutura · {{ pilha.nome }}</span>
+            @for (proj of pilha.projetos; track proj.nome) {
+              <div class="oper-item">
+                <div class="oper-item-head">
+                  <span class="oper-item-name">{{ proj.nome }}</span>
+                  <span class="oper-status oper-status--{{ proj.statusTag }}">• {{ proj.estado }}</span>
+                </div>
+                <p class="oper-item-desc">
+                  {{ proj.descricao }}
+                  @if (proj.detalhe) {
+                    <span class="oper-item-detail">{{ proj.detalhe }}</span>
+                  }
+                </p>
+              </div>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="oper-unidades">
+        <div class="oper-pillar">
+          <span class="oper-pillar-tag">Unidades de Negócio</span>
+          @for (un of unidadesNegocio; track un.nome) {
+            <div class="oper-item">
+              <div class="oper-item-head">
+                <span class="oper-item-name">{{ un.nome }}</span>
+              </div>
+              <p class="oper-item-desc">{{ un.descricao }}</p>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="oper-parceiros">
+        <div class="oper-pillar">
+          <span class="oper-pillar-tag">Parceiros</span>
+          <div class="oper-parceria-list">
+            @for (par of parceiros; track par) {
+              <span class="oper-parceria">{{ par }}</span>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 / ABORDAGEM -->
   <section id="abordagem" class="approach-section" aria-labelledby="abordagem-heading">
     <div class="page-container">
       <div class="section-header">
         <div class="section-heading">
-          <p class="section-kicker"><span class="kicker-index">03</span> / Abordagem</p>
+          <p class="section-kicker"><span class="kicker-index">04</span> / Abordagem</p>
           <h2 id="abordagem-heading" class="section-title">Arquitetura antes de ruído.</h2>
         </div>
         <p class="section-lead">
@@ -243,7 +321,7 @@
     <div class="page-container">
       <div class="closing-panel">
         <div class="closing-copy">
-          <p class="section-kicker"><span class="kicker-index">04</span> / Continuidade</p>
+          <p class="section-kicker"><span class="kicker-index">05</span> / Continuidade</p>
           <h2 id="closing-heading" class="section-title">Construímos para o que vem a seguir.</h2>
           <p class="closing-lead">
             Fale connosco sobre as nossas marcas, parcerias estratégicas ou novos projetos.
