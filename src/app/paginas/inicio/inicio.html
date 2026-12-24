@@ -253,19 +253,24 @@
                   <div class="oper-body">
                     <span class="oper-categoria">{{ proj.categoria }}</span>
                     <h3 class="oper-nome">{{ proj.nome }}</h3>
+                    <div class="oper-result">
+                      <div class="oper-result-big">
+                        <span class="oper-result-num">{{ proj.numero }}</span>
+                        @if (proj.unidade) {
+                          <span class="oper-result-unit">{{ proj.unidade }}</span>
+                        }
+                        @if (proj.id) {
+                          <span class="oper-result-id">{{ proj.id }}</span>
+                        }
+                      </div>
+                      <span class="oper-status oper-status--{{ proj.statusTag }}">{{ proj.status }}</span>
+                    </div>
                     <p class="oper-resumo">
                       {{ proj.resumo }}
                       @if (proj.detalhe) {
                         <span class="oper-item-detail">{{ proj.detalhe }}</span>
                       }
                     </p>
-                    <div class="oper-result">
-                      <div class="oper-result-big">
-                        <span class="oper-result-num">{{ proj.numero }}</span>
-                        <span class="oper-result-unit">{{ proj.unidade }}</span>
-                      </div>
-                      <span class="oper-status oper-status--{{ proj.statusTag }}">{{ proj.status }}</span>
-                    </div>
                   </div>
                 </article>
               }

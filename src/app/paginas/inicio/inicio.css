@@ -843,7 +843,7 @@
 .oper-result {
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 12px;
+  gap: 10px;
   align-items: end;
   margin-top: auto;
   padding-top: 14px;
@@ -852,8 +852,10 @@
 
 .oper-result-big {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 10px;
+  row-gap: 6px;
 }
 
 .oper-result-num {
@@ -867,13 +869,21 @@
 }
 
 .oper-result-unit {
-  margin-top: 4px;
   color: var(--faint);
   font-family: var(--mono);
   font-size: 0.56rem;
   letter-spacing: 0.08em;
   line-height: 1.3;
   text-transform: uppercase;
+}
+
+.oper-result-id {
+  flex-basis: 100%;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
 }
 
 .oper-status {

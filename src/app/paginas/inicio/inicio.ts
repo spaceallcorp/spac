@@ -29,6 +29,7 @@ export interface PilarAbordagem {
 export interface ProjetoArea {
   categoria: string;
   nome: string;
+  id?: string;
   numero: string;
   unidade?: string;
   resumo: string;
@@ -137,7 +138,8 @@ export class Inicio {
       projetos: [
         {
           categoria: 'Computação',
-          nome: 'Edge DataCenters — spac-edc-la01',
+          nome: 'Edge DataCenters',
+          id: 'spac-edc-la01',
           numero: '01',
           unidade: 'site edge',
           status: 'Em construção',
