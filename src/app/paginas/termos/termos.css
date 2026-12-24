@@ -12,10 +12,10 @@
 :host .page-banner .texto-fundo {
     display: inline-block;
     padding: 9px 16px;
-    border: 1px solid rgba(163, 201, 191, 0.42);
+    border: 1px solid rgba(194, 255, 102, 0.42);
     border-radius: 999px;
-    background: rgba(163, 201, 191, 0.14);
-    color: #a3c9bf !important;
+    background: rgba(194, 255, 102, 0.14);
+    color: #c2ff66 !important;
     font-size: 0.82rem;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -51,7 +51,7 @@
     gap: 8px;
     padding: 8px 16px;
     border-radius: 999px;
-    border: 1px solid rgba(163, 201, 191, 0.35);
+    border: 1px solid rgba(194, 255, 102, 0.35);
     background: rgba(10, 14, 9, 0.72);
     color: #e2e2e2;
     font-size: 0.9rem;
@@ -59,16 +59,16 @@
 
 :host .meta-pill [uk-icon],
 :host .meta-pill strong {
-    color: #a3c9bf;
+    color: #c2ff66;
 }
 
 :host .section-kicker {
     display: inline-block;
     padding: 6px 14px;
-    border: 1px solid rgba(163, 201, 191, 0.38);
+    border: 1px solid rgba(194, 255, 102, 0.38);
     border-radius: 999px;
-    background: rgba(163, 201, 191, 0.08);
-    color: #a3c9bf;
+    background: rgba(194, 255, 102, 0.08);
+    color: #c2ff66;
     font-size: 0.76rem;
     font-weight: 700;
     letter-spacing: 0.1em;
@@ -82,7 +82,7 @@
 }
 
 :host .context-panel {
-    border: 1px solid rgba(163, 201, 191, 0.28);
+    border: 1px solid rgba(194, 255, 102, 0.28);
     border-radius: 24px;
     background: linear-gradient(135deg, rgba(255, 255, 255, 0.07), rgba(18, 24, 15, 0.65));
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 32px rgba(0, 0, 0, 0.28);
@@ -102,14 +102,14 @@
 }
 
 :host .context-highlight strong {
-    color: #a3c9bf;
+    color: #c2ff66;
 }
 
 :host .inline-green-anchor {
-    color: #a3c9bf !important;
+    color: #c2ff66 !important;
     font-weight: 600;
     text-decoration: underline;
-    text-decoration-color: rgba(196, 216, 208, 0.45);
+    text-decoration-color: rgba(196, 255, 119, 0.45);
     text-underline-offset: 3px;
     transition: color 0.2s ease, text-decoration-color 0.2s ease;
 }
@@ -133,7 +133,7 @@
 }
 
 :host .toc-label {
-    color: #a3c9bf;
+    color: #c2ff66;
     font-size: 0.85rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -149,8 +149,8 @@
 :host .toc-links a {
     padding: 6px 13px;
     border-radius: 999px;
-    border: 1px solid rgba(163, 201, 191, 0.28);
-    background: rgba(163, 201, 191, 0.08);
+    border: 1px solid rgba(194, 255, 102, 0.28);
+    background: rgba(194, 255, 102, 0.08);
     color: #e4e4e4;
     font-size: 0.86rem;
     font-weight: 600;
@@ -160,9 +160,9 @@
 
 :host .toc-links a:hover,
 :host .toc-links a:focus-visible {
-    background: rgba(163, 201, 191, 0.22);
-    border-color: #a3c9bf;
-    color: #a3c9bf;
+    background: rgba(194, 255, 102, 0.22);
+    border-color: #c2ff66;
+    color: #c2ff66;
     transform: translateY(-1px);
 }
 
@@ -184,13 +184,13 @@
 }
 
 :host .legal-card:hover {
-    border-color: rgba(163, 201, 191, 0.45);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28), 0 0 18px rgba(163, 201, 191, 0.1);
+    border-color: rgba(194, 255, 102, 0.45);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28), 0 0 18px rgba(194, 255, 102, 0.1);
 }
 
 :host .legal-card-critical {
-    border-color: rgba(163, 201, 191, 0.48);
-    background: linear-gradient(145deg, rgba(163, 201, 191, 0.12), rgba(255, 255, 255, 0.03));
+    border-color: rgba(194, 255, 102, 0.48);
+    background: linear-gradient(145deg, rgba(194, 255, 102, 0.12), rgba(255, 255, 255, 0.03));
 }
 
 :host .clause-header {
@@ -206,7 +206,7 @@
 
 :host .clause-header .uk-card-title {
     margin: 0;
-    color: #a3c9bf !important;
+    color: #c2ff66 !important;
     font-size: clamp(1.25rem, 2vw, 1.5rem);
     font-weight: 700;
 }
@@ -215,17 +215,17 @@
     order: 2;
     padding: 4px 12px;
     border-radius: 999px;
-    border: 1px solid rgba(163, 201, 191, 0.35);
-    background: rgba(163, 201, 191, 0.12);
-    color: #a3c9bf;
+    border: 1px solid rgba(194, 255, 102, 0.35);
+    background: rgba(194, 255, 102, 0.12);
+    color: #c2ff66;
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.08em;
 }
 
 :host .clause-badge-critical {
-    background: rgba(163, 201, 191, 0.24);
-    border-color: #a3c9bf;
+    background: rgba(194, 255, 102, 0.24);
+    border-color: #c2ff66;
 }
 
 :host .legal-list {
@@ -239,7 +239,7 @@
 }
 
 :host .legal-list strong {
-    color: #a3c9bf;
+    color: #c2ff66;
 }
 
 :host .legal-sublist {
@@ -267,7 +267,7 @@
     background: rgba(255, 255, 255, 0.06);
     color: #fff !important;
     font-weight: 600;
-    border: 1px solid rgba(196, 216, 208, 0.4);
+    border: 1px solid rgba(196, 255, 119, 0.4);
     text-decoration: none !important;
     backdrop-filter: blur(10px);
     transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
@@ -275,17 +275,17 @@
 
 :host .botao-secundario:hover,
 :host .botao-secundario:focus-visible {
-    background: rgba(163, 201, 191, 0.16);
-    border-color: #a3c9bf;
-    color: #a3c9bf !important;
+    background: rgba(194, 255, 102, 0.16);
+    border-color: #c2ff66;
+    color: #c2ff66 !important;
     transform: translateY(-2px);
 }
 
 :host .cta-banner {
-    border: 1px solid rgba(163, 201, 191, 0.45);
+    border: 1px solid rgba(194, 255, 102, 0.45);
     border-radius: 26px;
-    background: linear-gradient(145deg, rgba(163, 201, 191, 0.16), rgba(255, 255, 255, 0.05), rgba(10, 14, 8, 0.8));
-    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.32), 0 0 24px rgba(163, 201, 191, 0.14);
+    background: linear-gradient(145deg, rgba(194, 255, 102, 0.16), rgba(255, 255, 255, 0.05), rgba(10, 14, 8, 0.8));
+    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.32), 0 0 24px rgba(194, 255, 102, 0.14);
 }
 
 :host .cta-text {

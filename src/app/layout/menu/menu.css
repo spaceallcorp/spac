@@ -69,7 +69,7 @@
 .offcanvas-links a.nav-cta-link {
   margin-left: 10px;
   padding: 10px 18px;
-  border: 1px solid rgba(163, 201, 191, 0.4);
+  border: 1px solid rgba(194, 255, 102, 0.4);
   background: transparent;
   color: var(--acid) !important;
   transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;

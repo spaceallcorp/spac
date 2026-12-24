@@ -11,8 +11,8 @@
     --text: #eceff1;
     --muted: rgba(222, 230, 234, 0.62);
     --faint: rgba(222, 230, 234, 0.4);
-    --acid: #a3c9bf;
-    --acid-dim: #5f8f87;
+    --acid: #c2ff66;
+    --acid-dim: #8fcf3f;
     --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     --display: 'Barlow Condensed', 'Barlow', system-ui, sans-serif;
     --sans: 'Barlow', system-ui, -apple-system, sans-serif;
@@ -49,13 +49,13 @@ app-root {
 }
 
 ::selection {
-    background: var(--acid, #a3c9bf);
+    background: var(--acid, #c2ff66);
     color: var(--void, #060807);
 }
 
 a:focus-visible,
 button:focus-visible {
-    outline: 2px solid var(--acid, #a3c9bf);
+    outline: 2px solid var(--acid, #c2ff66);
     outline-offset: 3px;
 }
 
@@ -75,7 +75,7 @@ button:focus-visible {
     }
 
     ::-webkit-scrollbar-thumb:hover {
-        background: var(--acid-dim, #5f8f87);
+        background: var(--acid-dim, #8fcf3f);
     }
 }
 
@@ -110,11 +110,11 @@ button:focus-visible {
     width: 42px;
     height: 42px;
     margin: 0 auto 12px;
-    border: 1px solid rgba(163, 201, 191, 0.35);
+    border: 1px solid rgba(194, 255, 102, 0.35);
     border-radius: 14px;
-    background: rgba(163, 201, 191, 0.1);
-    color: #a3c9bf;
-    box-shadow: 0 0 18px rgba(163, 201, 191, 0.1);
+    background: rgba(194, 255, 102, 0.1);
+    color: #c2ff66;
+    box-shadow: 0 0 18px rgba(194, 255, 102, 0.1);
 }
 
 .home-page .product-link {
@@ -125,7 +125,7 @@ button:focus-visible {
 }
 
 .home-page .product-link [uk-icon] {
-    color: #a3c9bf;
+    color: #c2ff66;
 }
 
 #solutions .offer-card {
@@ -145,21 +145,21 @@ button:focus-visible {
     align-self: center;
     margin-top: 16px;
     padding: 9px 16px;
-    border: 1px solid rgba(163, 201, 191, 0.42);
+    border: 1px solid rgba(194, 255, 102, 0.42);
     border-radius: 999px;
-    background: rgba(163, 201, 191, 0.07);
-    color: #a3c9bf;
-    box-shadow: 0 0 14px rgba(163, 201, 191, 0.08);
+    background: rgba(194, 255, 102, 0.07);
+    color: #c2ff66;
+    box-shadow: 0 0 14px rgba(194, 255, 102, 0.08);
     text-decoration: none;
     transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 }
 
 #solutions .offer-link:hover,
 #solutions .offer-link:focus-visible {
-    border-color: rgba(196, 216, 208, 0.8);
-    background: rgba(163, 201, 191, 0.18);
-    color: #c4d8d2;
-    box-shadow: 0 0 18px rgba(163, 201, 191, 0.2);
+    border-color: rgba(196, 255, 119, 0.8);
+    background: rgba(194, 255, 102, 0.18);
+    color: #d8ffad;
+    box-shadow: 0 0 18px rgba(194, 255, 102, 0.2);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -256,7 +256,7 @@ button:focus-visible {
     overflow: hidden;
     color: #fff;
     background-color: #080a07;
-    border-bottom: 1px solid rgba(163, 201, 191, 0.16);
+    border-bottom: 1px solid rgba(194, 255, 102, 0.16);
 }
 
 .page-banner::after {
@@ -331,11 +331,11 @@ button:focus-visible {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background-color: var(--acid, #a3c9bf) !important;
+    background-color: var(--acid, #c2ff66) !important;
     color: var(--void, #060807) !important;
     font-weight: 600;
     text-decoration: none !important;
-    border: 1px solid var(--acid, #a3c9bf);
+    border: 1px solid var(--acid, #c2ff66);
     box-shadow: none;
     transition: background-color 0.24s ease, color 0.24s ease, border-color 0.24s ease, transform 0.24s ease;
     cursor: pointer;
