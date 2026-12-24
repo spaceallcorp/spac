@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { afterNextRender, Component, DestroyRef, inject, signal } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { Meta, Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
@@ -20,15 +20,6 @@ export interface GrupoMarca {
   wordmarkTail?: string;
 }
 
-export interface ProjetoInfraestrutura {
-  codigo: string;
-  nome: string;
-  categoria: string;
-  descricao: string;
-  capacidades: string[];
-  arte: 'edge' | 'lorawan';
-}
-
 export interface PilarAbordagem {
   codigo: string;
   titulo: string;
@@ -44,6 +35,7 @@ export interface ProjetoArea {
   detalhe?: string;
   status: string;
   statusTag: 'operacao' | 'construcao' | 'beta' | 'expansao';
+  arte: 'edge' | 'lorawan' | 'comsig';
 }
 
 export interface AreaProjeto {
@@ -103,25 +95,6 @@ export class Inicio {
     }
   ];
 
-  readonly projetosInfra: ProjetoInfraestrutura[] = [
-    {
-      codigo: 'P.01',
-      nome: 'Edge Data Center',
-      categoria: 'Edge Computing · Data Center',
-      descricao: 'Capacidade de computação e armazenamento junto à origem dos dados, para respostas mais rápidas e operações que não podem parar.',
-      capacidades: ['Processamento na periferia', 'Baixa latência', 'Continuidade operacional'],
-      arte: 'edge'
-    },
-    {
-      codigo: 'P.02',
-      nome: 'SPACEALL ID',
-      categoria: 'LoRaWAN Operator',
-      descricao: 'Operação de rede LoRaWAN para ligar sensores e dispositivos de baixo consumo a uma infraestrutura de proximidade, com alcance e autonomia.',
-      capacidades: ['Redes de sensores', 'Longo alcance', 'Baixo consumo'],
-      arte: 'lorawan'
-    }
-  ];
-
   readonly abordagem: PilarAbordagem[] = [
     {
       codigo: '01',
@@ -152,6 +125,7 @@ export class Inicio {
           unidade: 'beta',
           status: 'Em fase beta',
           statusTag: 'beta',
+          arte: 'comsig',
           resumo: 'Sistemas de comunicação off-grid com encriptação de nível militar.',
           detalhe: 'Software — Inteligência e Dados'
         }
@@ -168,6 +142,7 @@ export class Inicio {
           unidade: 'site edge',
           status: 'Em construção',
           statusTag: 'construcao',
+          arte: 'edge',
           resumo: 'Data center edge junto à origem dos dados, em Morro Bento.',
           detalhe: 'Parceiro: Envictus Networks'
         },
@@ -178,6 +153,7 @@ export class Inicio {
           unidade: 'nós em operação',
           status: 'Em operação',
           statusTag: 'operacao',
+          arte: 'lorawan',
           resumo: 'Nós luanda01 e luanda02 em operação; luanda03 em construção.'
         },
         {
@@ -187,6 +163,7 @@ export class Inicio {
           unidade: 'utilizadores',
           status: 'Em operação',
           statusTag: 'operacao',
+          arte: 'lorawan',
           resumo: 'Usuários em mais de 10 países.'
         },
         {
@@ -196,6 +173,7 @@ export class Inicio {
           unidade: 'cobertura',
           status: 'Em expansão',
           statusTag: 'expansao',
+          arte: 'lorawan',
           resumo: 'Redes mesh com subscrição única e múltiplos serviços.',
           detalhe: 'Spaceall Text · Spaceall Vision · Spaceall Talk — mais de 14 km de cobertura em Luanda e em expansão.'
         }
@@ -211,6 +189,7 @@ export class Inicio {
       unidade: 'unidade',
       status: '',
       statusTag: 'operacao',
+      arte: 'comsig',
       resumo: 'Desenvolvimento de software e web hosting.'
     }
   ];
@@ -221,11 +200,66 @@ export class Inicio {
     'StatusCo'
   ];
 
+  // Tabs das áreas de projetos com rotação automática
+  readonly activeArea = signal(0);
+  readonly previousArea = signal(-1);
+
+  // Dropdowns das marcas
+  readonly marcasAbertas: Record<string, boolean> = {};
+
+  private readonly destroyRef = inject(DestroyRef);
+  private rotationTimer: ReturnType<typeof setInterval> | undefined;
+  private isBrowser = false;
+
+  toggleMarca(codigo: string): void {
+    this.marcasAbertas[codigo] = !this.marcasAbertas[codigo];
+  }
+
+  isMarcaAberta(codigo: string): boolean {
+    return !!this.marcasAbertas[codigo];
+  }
+
+  selectArea(index: number): void {
+    if (index === this.activeArea() || index < 0 || index >= this.areasProjeto.length) {
+      return;
+    }
+    this.previousArea.set(this.activeArea());
+    this.activeArea.set(index);
+    if (this.isBrowser) {
+      this.startAreaRotation();
+    }
+  }
+
+  private startAreaRotation(): void {
+    this.stopAreaRotation();
+    this.rotationTimer = setInterval(() => {
+      const next = (this.activeArea() + 1) % this.areasProjeto.length;
+      this.previousArea.set(this.activeArea());
+      this.activeArea.set(next);
+    }, 3000);
+  }
+
+  private stopAreaRotation(): void {
+    if (this.rotationTimer !== undefined) {
+      clearInterval(this.rotationTimer);
+      this.rotationTimer = undefined;
+    }
+  }
+
   constructor(
     private meta: Meta,
     private title: Title
   ) {
     this.title.setTitle('SPACEALL | Inteligência. Dados. Infraestruturas.');
+
+    afterNextRender(() => {
+      this.isBrowser = true;
+      this.startAreaRotation();
+    });
+
+    this.destroyRef.onDestroy(() => {
+      this.stopAreaRotation();
+    });
 
     this.meta.addTag({
       name: 'description',
