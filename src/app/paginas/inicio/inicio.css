@@ -841,40 +841,49 @@
 }
 
 .oper-result {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 6px 12px;
-  margin-top: 20px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: end;
+  margin-top: auto;
   padding-top: 14px;
   border-top: 1px solid var(--line);
+}
+
+.oper-result-big {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .oper-result-num {
   color: var(--text);
   font-family: var(--display);
-  font-size: clamp(1.05rem, 1.6vw, 1.4rem);
-  font-weight: 600;
-  letter-spacing: 0.01em;
+  font-size: clamp(1.5rem, 2.2vw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
   line-height: 1;
   text-transform: uppercase;
 }
 
 .oper-result-unit {
+  margin-top: 4px;
   color: var(--faint);
   font-family: var(--mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.1em;
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
   text-transform: uppercase;
 }
 
 .oper-status {
-  margin-left: auto;
   font-family: var(--mono);
-  font-size: 0.6rem;
+  font-size: 0.58rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   white-space: nowrap;
+  text-align: right;
+  line-height: 1.3;
 }
 
 .oper-status--operacao {
@@ -894,10 +903,15 @@
 }
 
 .oper-categoria {
-  margin-bottom: 12px;
-  color: var(--faint);
+  display: inline-block;
+  align-self: flex-start;
+  margin-bottom: 26px;
+  padding: 5px 8px;
+  color: #000;
+  background: #fff;
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: 0.6rem;
+  font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -914,7 +928,7 @@
 }
 
 .oper-resumo {
-  margin: 0;
+  margin: 14px 0 0;
   color: var(--muted);
   font-size: 0.92rem;
   line-height: 1.62;

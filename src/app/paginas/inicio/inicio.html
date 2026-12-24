@@ -251,8 +251,8 @@
                     "></ng-container>
                   </div>
                   <div class="oper-body">
-                    <h3 class="oper-nome">{{ proj.nome }}</h3>
                     <span class="oper-categoria">{{ proj.categoria }}</span>
+                    <h3 class="oper-nome">{{ proj.nome }}</h3>
                     <p class="oper-resumo">
                       {{ proj.resumo }}
                       @if (proj.detalhe) {
@@ -260,9 +260,11 @@
                       }
                     </p>
                     <div class="oper-result">
-                      <span class="oper-result-num">{{ proj.numero }}</span>
-                      <span class="oper-result-unit">{{ proj.unidade }}</span>
-                      <span class="oper-status oper-status--{{ proj.statusTag }}">• {{ proj.status }}</span>
+                      <div class="oper-result-big">
+                        <span class="oper-result-num">{{ proj.numero }}</span>
+                        <span class="oper-result-unit">{{ proj.unidade }}</span>
+                      </div>
+                      <span class="oper-status oper-status--{{ proj.statusTag }}">{{ proj.status }}</span>
                     </div>
                   </div>
                 </article>
@@ -281,12 +283,14 @@
           <div class="oper-items">
             @for (un of unidadesNegocio; track un.nome) {
               <article class="oper-item">
-                <h3 class="oper-nome">{{ un.nome }}</h3>
                 <span class="oper-categoria">{{ un.categoria }}</span>
+                <h3 class="oper-nome">{{ un.nome }}</h3>
                 <p class="oper-resumo">{{ un.resumo }}</p>
                 <div class="oper-result">
-                  <span class="oper-result-num">{{ un.numero }}</span>
-                  <span class="oper-result-unit">{{ un.unidade }}</span>
+                  <div class="oper-result-big">
+                    <span class="oper-result-num">{{ un.numero }}</span>
+                    <span class="oper-result-unit">{{ un.unidade }}</span>
+                  </div>
                 </div>
               </article>
             }
