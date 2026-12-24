@@ -1,463 +1,393 @@
 :host {
-    display: block;
-    min-height: 100vh;
-    background: #080808;
-    color: #fff;
+  display: block;
+  min-height: 100vh;
+  background: var(--void);
+  color: var(--text);
 }
 
+.page-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-inline: clamp(20px, 4vw, 40px);
+}
+
+/* Banner */
 :host .page-banner {
-    --banner-image: url('/img/unsplash-business-team.jpg');
+  --banner-image: url('/img/cover.png');
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background-color: var(--carbon);
 }
 
-:host .page-banner .texto-fundo {
-    display: inline-block;
-    padding: 9px 16px;
-    border: 1px solid rgba(166, 230, 90, 0.42);
-    border-radius: 999px;
-    background: rgba(118, 185, 28, 0.14);
-    color: #c4ff77 !important;
-    font-size: 0.82rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
+:host .page-banner::after {
+  position: absolute;
+  inset: -3%;
+  z-index: -2;
+  background: var(--banner-image) right center / cover no-repeat;
+  opacity: 0.85;
+  filter: grayscale(1) brightness(0.3) contrast(1.12);
+  content: '';
+  pointer-events: none;
+  animation: banner-subtle-zoom 40s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
-:host .hero-title {
-    max-width: 860px;
-    color: #fff !important;
-    font-family: inherit !important;
-    font-size: clamp(2rem, 4vw, 3.25rem);
-    font-weight: 700;
-    line-height: 1.12;
+:host .page-banner::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(6, 8, 7, 0.96) 0%, rgba(6, 8, 7, 0.78) 50%, rgba(6, 8, 7, 0.32) 100%),
+    linear-gradient(to bottom, transparent 55%, var(--void) 100%);
+  content: '';
+  pointer-events: none;
 }
 
-:host .hero-subtitle {
-    max-width: 780px;
-    color: #e0e0e0 !important;
-    font-family: inherit;
-    font-size: clamp(1.05rem, 1.5vw, 1.25rem);
-    font-weight: 400;
-    line-height: 1.65;
+@keyframes banner-subtle-zoom {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.045);
+  }
 }
 
-:host .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-    align-items: center;
+.banner-inner {
+  padding-block: clamp(88px, 11vw, 148px);
 }
 
-:host .brand-detail-card .brand-visit-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 16px;
-    color: #c4ff77;
-    font-weight: 700;
-    text-decoration: none;
+.banner-kicker,
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  color: var(--acid);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+  text-transform: uppercase;
 }
 
-:host .brand-detail-card .brand-visit-link:hover,
-:host .brand-detail-card .brand-visit-link:focus-visible {
-    color: #eaffcf;
-    text-decoration: underline;
-    text-underline-offset: 3px;
+.kicker-index {
+  padding: 3px 6px;
+  background: var(--acid);
+  color: var(--void);
+  font-weight: 600;
+  letter-spacing: 0.06em;
 }
 
-:host .brand-detail-card .pillar-description {
-    flex: 1;
+.hero-title {
+  max-width: 920px;
+  margin: 0 0 26px;
+  color: var(--text) !important;
+  font-family: var(--display) !important;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 0.97;
+  text-shadow: none;
+  text-transform: uppercase;
 }
 
-:host .botao-secundario {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(255, 255, 255, 0.06);
-    color: #fff !important;
-    font-weight: 600;
-    border: 1px solid rgba(196, 255, 119, 0.4);
-    text-decoration: none !important;
-    backdrop-filter: blur(10px);
-    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+.accent {
+  color: var(--acid);
 }
 
-:host .botao-secundario:hover,
-:host .botao-secundario:focus-visible {
-    background: rgba(118, 185, 28, 0.16);
-    border-color: #c4ff77;
-    color: #c4ff77 !important;
-    transform: translateY(-2px);
+.hero-subtitle {
+  max-width: 640px;
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  font-weight: 400;
+  line-height: 1.7;
 }
 
-:host .section-kicker {
-    display: inline-block;
-    padding: 6px 14px;
-    border: 1px solid rgba(166, 230, 90, 0.38);
-    border-radius: 999px;
-    background: rgba(118, 185, 28, 0.08);
-    color: #c4ff77;
-    font-size: 0.76rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
+/* Sections */
+.manifesto-section {
+  padding-block: clamp(72px, 9vw, 124px);
+  background: var(--void);
 }
 
-:host .section-title {
-    color: #fff !important;
-    font-size: clamp(1.65rem, 3vw, 2.35rem);
-    font-weight: 700;
-    line-height: 1.18;
+.manifesto-section-bordered {
+  border-top: 1px solid var(--line);
 }
 
-:host .section-intro {
-    max-width: 740px;
-    margin: 12px auto 0;
-    color: #d4d4d4;
-    font-size: 1.1rem;
-    line-height: 1.65;
+.vision-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 32px 72px;
+  align-items: start;
 }
 
-:host .context-panel {
-    border: 1px solid rgba(166, 230, 90, 0.28);
-    border-radius: 24px;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.07), rgba(18, 24, 15, 0.65));
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 32px rgba(0, 0, 0, 0.28);
-    backdrop-filter: blur(16px);
+.section-title {
+  max-width: 720px;
+  margin: 0;
+  color: var(--text);
+  font-family: var(--display);
+  font-size: clamp(2.1rem, 4.2vw, 3.5rem);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 0.98;
+  text-transform: uppercase;
 }
 
-:host .essence-lead {
-    color: #c4ff77;
-    font-size: 1.12rem;
-    font-weight: 600;
-    line-height: 1.55;
+.vision-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
-:host .context-text {
-    color: #e2e2e2;
-    font-size: 1.08rem;
-    line-height: 1.7;
+.context-text {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.1rem;
+  line-height: 1.78;
 }
 
-:host .context-text strong {
-    color: #c4ff77;
+.context-highlight {
+  padding-left: 20px;
+  border-left: 2px solid var(--acid);
+  color: var(--text);
+  font-weight: 500;
 }
 
-:host .context-highlight {
-    padding-left: 16px;
-    border-left: 3px solid #76b91c;
-    color: #fff;
+/* Hairline Grid */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  border: 1px solid var(--line);
+  background: var(--line);
 }
 
-/* Visual 1: Skyline de Luanda */
-:host .skyline-showcase {
-    overflow: hidden;
-    border: 1px solid rgba(166, 230, 90, 0.32);
-    border-radius: 20px;
-    background: #0b0e0b;
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42);
+.pillar-cell {
+  position: relative;
+  padding: clamp(28px, 3.6vw, 46px);
+  background: var(--carbon);
+  transition: background-color 320ms ease;
 }
 
-:host .skyline-media {
-    position: relative;
-    overflow: hidden;
-    max-height: 410px;
+.pillar-cell::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: var(--acid);
+  content: '';
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-:host .skyline-media img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    max-height: 410px;
-    object-fit: cover;
-    object-position: center;
-    filter: contrast(1.06) brightness(0.92);
-    transition: transform 0.6s ease;
+.pillar-cell:hover {
+  background: var(--graphite);
 }
 
-:host .skyline-showcase:hover .skyline-media img {
-    transform: scale(1.02);
+.pillar-cell:hover::before {
+  transform: scaleX(1);
 }
 
-:host .skyline-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        180deg,
-        rgba(8, 12, 8, 0.15) 0%,
-        rgba(10, 22, 10, 0.18) 55%,
-        rgba(8, 10, 8, 0.88) 100%
-    );
-    pointer-events: none;
+.pillar-cell .section-kicker {
+  display: flex;
+  margin-bottom: clamp(40px, 5vw, 72px);
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  color: var(--acid);
 }
 
-:host .skyline-badges {
-    position: absolute;
-    bottom: 16px;
-    left: 20px;
-    right: 20px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    justify-content: space-between;
-    align-items: center;
+.pillar-title {
+  margin: 0 0 14px;
+  color: var(--text);
+  font-family: var(--display);
+  font-size: clamp(1.7rem, 2.4vw, 2.05rem);
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  line-height: 1.02;
+  text-transform: uppercase;
 }
 
-:host .skyline-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 14px;
-    border: 1px solid rgba(196, 255, 119, 0.42);
-    border-radius: 999px;
-    background: rgba(8, 12, 8, 0.78);
-    color: #eaffcf;
-    font-size: 0.8rem;
-    font-weight: 600;
-    backdrop-filter: blur(10px);
+.pillar-description {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.7;
 }
 
-:host .skyline-caption {
-    padding: 14px 20px;
-    border-top: 1px solid rgba(166, 230, 90, 0.18);
-    background: rgba(14, 19, 13, 0.9);
-    color: #c6d1c2;
-    font-size: 0.92rem;
-    line-height: 1.5;
+/* Quote Panel */
+.manifesto-panel {
+  position: relative;
+  padding: clamp(52px, 7vw, 96px) clamp(24px, 5vw, 64px);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background-color: var(--graphite);
+  background-image:
+    linear-gradient(rgba(213, 228, 219, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(213, 228, 219, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
-:host .pulse-dot {
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #8be025;
-    box-shadow: 0 0 10px #8be025;
+.manifesto-panel::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 72px;
+  height: 1px;
+  background: var(--acid);
+  content: '';
 }
 
-/* Cards & Pilares */
-:host .uk-card {
-    display: flex;
-    flex-direction: column;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 22px;
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
-    color: #fff;
-    backdrop-filter: blur(14px);
-    transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+.manifesto-quote {
+  max-width: 880px;
+  margin: 14px auto 30px;
+  border: none;
+  color: var(--text);
+  font-family: var(--display);
+  font-size: clamp(1.8rem, 3.8vw, 3.2rem);
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  line-height: 1.08;
+  text-transform: uppercase;
 }
 
-:host .uk-card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(166, 230, 90, 0.55);
-    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.32), 0 0 20px rgba(118, 185, 28, 0.14);
+.manifesto-author {
+  display: inline-block;
+  color: var(--acid);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
 }
 
-:host .uk-card-title {
-    color: #c4ff77;
-    font-size: 1.3rem;
-    font-weight: 600;
-    line-height: 1.3;
+/* Closing Band */
+.closing-section {
+  padding-block: clamp(72px, 8vw, 120px);
+  border-top: 1px solid var(--line);
+  background: var(--void);
 }
 
-:host .pillar-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 16px;
+.closing-panel {
+  position: relative;
+  padding: clamp(32px, 5vw, 72px);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background-color: var(--graphite);
+  background-image:
+    linear-gradient(rgba(213, 228, 219, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(213, 228, 219, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
-:host .pillar-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    border: 1px solid rgba(166, 230, 90, 0.38);
-    border-radius: 14px;
-    background: rgba(118, 185, 28, 0.12);
-    color: #c4ff77;
+.closing-panel::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 72px;
+  height: 1px;
+  background: var(--acid);
+  content: '';
 }
 
-:host .pillar-badge {
-    display: inline-block;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.07);
-    color: #a6e65a;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
+.closing-grid {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px 48px;
 }
 
-:host .pillar-description {
-    flex: 1;
-    color: #e0e0e0;
-    line-height: 1.65;
+.closing-copy {
+  max-width: 660px;
 }
 
-:host .scale-metric {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    align-self: flex-start;
-    margin-top: 16px;
-    padding: 7px 14px;
-    border: 1px solid rgba(166, 230, 90, 0.34);
-    border-radius: 999px;
-    background: rgba(118, 185, 28, 0.11);
-    color: #c4ff77;
-    font-size: 0.85rem;
-    font-weight: 600;
+.closing-lead {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
 }
 
-/* Secção 3: Ecossistema e Mapa de Angola */
-:host .ecosystem-strip {
-    background: linear-gradient(135deg, rgba(11, 16, 9, 0.9), rgba(20, 26, 18, 0.65), rgba(8, 11, 7, 0.92));
-    border-block: 1px solid rgba(166, 230, 90, 0.16);
+.closing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
 }
 
-:host .angola-map-card {
-    border: 1px solid rgba(166, 230, 90, 0.32);
-    border-radius: 24px;
-    background: radial-gradient(circle at 50% 38%, rgba(118, 185, 28, 0.14), rgba(12, 16, 11, 0.9) 70%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 16px 36px rgba(0, 0, 0, 0.35);
+.closing-btn {
+  height: 52px;
+  padding: 0 28px;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
-:host .map-card-header {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    align-items: flex-start;
-    justify-content: space-between;
+.btn-outline-clean {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--text) !important;
+  font-weight: 500;
+  text-decoration: none !important;
+  transition: border-color 240ms ease, color 240ms ease, background-color 240ms ease;
 }
 
-:host .map-card-title {
-    color: #fff;
-    font-size: 1.35rem;
-    font-weight: 700;
+.btn-outline-clean:hover,
+.btn-outline-clean:focus-visible {
+  border-color: var(--acid);
+  background: rgba(163, 201, 191, 0.05);
+  color: var(--acid) !important;
 }
 
-:host .map-status-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 5px 12px;
-    border: 1px solid rgba(166, 230, 90, 0.38);
-    border-radius: 999px;
-    background: rgba(118, 185, 28, 0.12);
-    color: #c4ff77;
-    font-size: 0.78rem;
-    font-weight: 600;
-}
+@media (max-width: 959px) {
+  .vision-grid,
+  .pillars-grid {
+    grid-template-columns: 1fr;
+  }
 
-:host .angola-map-frame {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 18px;
-    background: rgba(6, 9, 6, 0.65);
-}
+  .vision-grid {
+    gap: 28px;
+  }
 
-:host .angola-map-frame img {
-    max-height: 310px;
-    width: auto;
-    object-fit: contain;
-    filter: drop-shadow(0 0 22px rgba(118, 185, 28, 0.25));
-}
-
-:host .map-card-description {
-    color: #d6ddd3;
-    font-size: 0.96rem;
-    line-height: 1.6;
-}
-
-:host .province-node {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    padding: 10px 12px;
-    border: 1px solid rgba(166, 230, 90, 0.24);
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.04);
-}
-
-:host .province-name {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    color: #fff;
-    font-size: 0.9rem;
-    font-weight: 700;
-}
-
-:host .province-role {
-    color: #a6e65a;
-    font-size: 0.75rem;
-    font-weight: 500;
-}
-
-/* Secção 4: Diferenciais */
-:host .differential-emoji {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.06);
-    font-size: 1.45rem;
-}
-
-/* Secção 5: Manifesto */
-:host .manifesto-panel {
-    position: relative;
-    overflow: hidden;
-    border: 1px solid rgba(166, 230, 90, 0.38);
-    border-radius: 26px;
-    background: linear-gradient(135deg, rgba(18, 28, 13, 0.88), rgba(10, 13, 9, 0.94));
-    box-shadow: inset 0 1px 0 rgba(196, 255, 119, 0.14), 0 16px 40px rgba(0, 0, 0, 0.38);
-}
-
-:host .manifesto-quote {
-    max-width: 860px;
-    margin-inline: auto;
-    border: none;
-    color: #fff;
-    font-size: clamp(1.25rem, 2.3vw, 1.7rem);
-    font-style: normal;
-    font-weight: 500;
-    line-height: 1.55;
-}
-
-:host .manifesto-author {
-    display: inline-block;
-    color: #c4ff77;
-    font-size: 1rem;
-    font-style: normal;
-    font-weight: 700;
-    letter-spacing: 0.03em;
-}
-
-/* Secção 6: CTA Final */
-:host .cta-banner {
-    border: 1px solid rgba(166, 230, 90, 0.45);
-    border-radius: 26px;
-    background: linear-gradient(145deg, rgba(118, 185, 28, 0.16), rgba(255, 255, 255, 0.05), rgba(10, 14, 8, 0.8));
-    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.32), 0 0 24px rgba(118, 185, 28, 0.14);
-}
-
-:host .cta-text {
-    max-width: 680px;
-    margin: 12px auto 0;
-    color: #e8e8e8;
-    font-size: 1.15rem;
+  .pillar-cell .section-kicker {
+    margin-bottom: 28px;
+  }
 }
 
 @media (max-width: 639px) {
-    :host .skyline-badges {
-        position: static;
-        padding: 12px 16px 0;
-        background: rgba(14, 19, 13, 0.9);
-    }
+  .closing-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .closing-btn {
+    width: 100%;
+  }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  :host .page-banner::after,
+  .pillar-cell::before {
+    animation: none;
+    transition: none;
+  }
+
+  .pillar-cell,
+  .btn-outline-clean {
+    transition: none;
+  }
+}

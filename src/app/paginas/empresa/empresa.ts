@@ -1,12 +1,13 @@
 import { Component, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
+import { RouterLink } from '@angular/router';
 
 import { Menu } from '../../layout/menu/menu';
 import { Rodape } from '../../layout/rodape/rodape';
 
 @Component({
   selector: 'app-empresa',
-  imports: [Menu, Rodape],
+  imports: [Menu, Rodape, RouterLink],
   templateUrl: './empresa.html',
   styleUrl: './empresa.css'
 })

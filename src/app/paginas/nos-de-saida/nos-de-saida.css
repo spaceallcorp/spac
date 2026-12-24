@@ -12,10 +12,10 @@
 :host .page-banner .texto-fundo {
     display: inline-block;
     padding: 9px 16px;
-    border: 1px solid rgba(166, 230, 90, 0.42);
+    border: 1px solid rgba(163, 201, 191, 0.42);
     border-radius: 999px;
-    background: rgba(118, 185, 28, 0.14);
-    color: #c4ff77 !important;
+    background: rgba(163, 201, 191, 0.14);
+    color: #a3c9bf !important;
     font-size: 0.82rem;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -53,7 +53,7 @@
     background: rgba(255, 255, 255, 0.06);
     color: #fff !important;
     font-weight: 600;
-    border: 1px solid rgba(196, 255, 119, 0.4);
+    border: 1px solid rgba(196, 216, 208, 0.4);
     text-decoration: none !important;
     backdrop-filter: blur(10px);
     transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
@@ -61,19 +61,19 @@
 
 :host .botao-secundario:hover,
 :host .botao-secundario:focus-visible {
-    background: rgba(118, 185, 28, 0.16);
-    border-color: #c4ff77;
-    color: #c4ff77 !important;
+    background: rgba(163, 201, 191, 0.16);
+    border-color: #a3c9bf;
+    color: #a3c9bf !important;
     transform: translateY(-2px);
 }
 
 :host .section-kicker {
     display: inline-block;
     padding: 6px 14px;
-    border: 1px solid rgba(166, 230, 90, 0.38);
+    border: 1px solid rgba(163, 201, 191, 0.38);
     border-radius: 999px;
-    background: rgba(118, 185, 28, 0.08);
-    color: #c4ff77;
+    background: rgba(163, 201, 191, 0.08);
+    color: #a3c9bf;
     font-size: 0.76rem;
     font-weight: 700;
     letter-spacing: 0.1em;
@@ -95,7 +95,7 @@
 }
 
 :host .context-panel {
-    border: 1px solid rgba(166, 230, 90, 0.28);
+    border: 1px solid rgba(163, 201, 191, 0.28);
     border-radius: 24px;
     background: linear-gradient(135deg, rgba(255, 255, 255, 0.07), rgba(18, 24, 15, 0.65));
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 32px rgba(0, 0, 0, 0.28);
@@ -115,7 +115,7 @@
 }
 
 :host .context-highlight strong {
-    color: #c4ff77;
+    color: #a3c9bf;
 }
 
 :host .uk-card {
@@ -131,12 +131,12 @@
 
 :host .uk-card:hover {
     transform: translateY(-5px);
-    border-color: rgba(166, 230, 90, 0.55);
-    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.32), 0 0 20px rgba(118, 185, 28, 0.14);
+    border-color: rgba(163, 201, 191, 0.55);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.32), 0 0 20px rgba(163, 201, 191, 0.14);
 }
 
 :host .uk-card-title {
-    color: #c4ff77;
+    color: #a3c9bf;
     font-size: 1.3rem;
     font-weight: 600;
     line-height: 1.3;
@@ -156,10 +156,10 @@
     width: 44px;
     height: 44px;
     margin-bottom: 14px;
-    border: 1px solid rgba(166, 230, 90, 0.38);
+    border: 1px solid rgba(163, 201, 191, 0.38);
     border-radius: 14px;
-    background: rgba(118, 185, 28, 0.12);
-    color: #c4ff77;
+    background: rgba(163, 201, 191, 0.12);
+    color: #a3c9bf;
 }
 
 :host .pillar-header .pillar-icon {
@@ -170,7 +170,7 @@
     padding: 4px 10px;
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.07);
-    color: #a6e65a;
+    color: #8fb8ad;
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -185,9 +185,9 @@
 :host .pillar-benefit {
     margin-top: 16px;
     padding: 14px 16px;
-    border: 1px solid rgba(166, 230, 90, 0.28);
+    border: 1px solid rgba(163, 201, 191, 0.28);
     border-radius: 16px;
-    background: rgba(118, 185, 28, 0.08);
+    background: rgba(163, 201, 191, 0.08);
     color: #f2f2f2;
     font-size: 0.95rem;
     line-height: 1.55;
@@ -196,7 +196,7 @@
 :host .benefit-label {
     display: block;
     margin-bottom: 4px;
-    color: #c4ff77;
+    color: #a3c9bf;
     font-size: 0.75rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -205,14 +205,14 @@
 
 :host .ecosystem-strip {
     background: linear-gradient(135deg, rgba(11, 16, 9, 0.9), rgba(20, 26, 18, 0.65), rgba(8, 11, 7, 0.92));
-    border-block: 1px solid rgba(166, 230, 90, 0.16);
+    border-block: 1px solid rgba(163, 201, 191, 0.16);
 }
 
 :host .cta-banner {
-    border: 1px solid rgba(166, 230, 90, 0.45);
+    border: 1px solid rgba(163, 201, 191, 0.45);
     border-radius: 26px;
-    background: linear-gradient(145deg, rgba(118, 185, 28, 0.16), rgba(255, 255, 255, 0.05), rgba(10, 14, 8, 0.8));
-    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.32), 0 0 24px rgba(118, 185, 28, 0.14);
+    background: linear-gradient(145deg, rgba(163, 201, 191, 0.16), rgba(255, 255, 255, 0.05), rgba(10, 14, 8, 0.8));
+    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.32), 0 0 24px rgba(163, 201, 191, 0.14);
 }
 
 :host .cta-text {
@@ -223,5 +223,5 @@
 }
 
 :host .cta-text strong {
-    color: #c4ff77;
+    color: #a3c9bf;
 }

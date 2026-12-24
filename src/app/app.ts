@@ -20,9 +20,9 @@ export class App implements OnInit {
   ngOnInit(): void {
     this.router.events.pipe(
       filter((event): event is NavigationEnd => event instanceof NavigationEnd)
-    ).subscribe(() => {
+    ).subscribe((event) => {
 
-      if (isPlatformBrowser(this.platformId)) {
+      if (isPlatformBrowser(this.platformId) && !event.urlAfterRedirects.includes('#')) {
         window.scrollTo(0, 0);
       }
 

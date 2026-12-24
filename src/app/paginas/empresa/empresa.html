@@ -1,74 +1,101 @@
 <app-menu></app-menu>
 
-<main class="solution-page empresa-page">
-    <header class="page-banner uk-text-left">
-        <div class="uk-padding-large uk-container">
-            <p class="texto-fundo">MANIFESTO</p>
-            <h1 class="hero-title uk-margin-small-top uk-margin-small-bottom">
-                Pensar o futuro é uma responsabilidade.
-            </h1>
-            <p class="uk-text-lead hero-subtitle">
-                A SPACEALL existe no ponto onde a inteligência encontra a infraestrutura
-                e os dados deixam de ser ruído para se tornarem direção.
+<main class="manifesto-page">
+  <header class="page-banner uk-text-left">
+    <div class="page-container banner-inner">
+      <p class="banner-kicker"><span class="kicker-index">00</span> Manifesto</p>
+      <h1 class="hero-title">Pensar o futuro é uma <span class="accent">responsabilidade</span>.</h1>
+      <p class="hero-subtitle">
+        A SPACEALL existe no ponto onde a inteligência encontra a infraestrutura
+        e os dados deixam de ser ruído para se tornarem direção.
+      </p>
+    </div>
+  </header>
+
+  <section class="manifesto-section">
+    <div class="page-container">
+      <div class="vision-grid">
+        <div>
+          <span class="section-kicker">01 / VISÃO</span>
+          <h2 class="section-title">O futuro não se espera. Constrói-se.</h2>
+        </div>
+        <div class="vision-copy">
+          <p class="context-text">
+            Acreditamos numa tecnologia que não grita. Que sustenta, liga e amplia.
+            Infraestruturas discretas. Sistemas que respiram. Dados que iluminam decisões.
+          </p>
+          <p class="context-text context-highlight">
+            Não perseguimos tendências. Desenhamos estruturas capazes de as suportar.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="manifesto-section manifesto-section-bordered">
+    <div class="page-container">
+      <div class="pillars-grid">
+        <article class="pillar-cell">
+          <span class="section-kicker">02 / INTELIGÊNCIA</span>
+          <h3 class="pillar-title">Clareza no meio da complexidade.</h3>
+          <p class="pillar-description">
+            A inteligência não é excesso. É a capacidade de ver o essencial e agir com precisão.
+          </p>
+        </article>
+        <article class="pillar-cell">
+          <span class="section-kicker">03 / DADOS</span>
+          <h3 class="pillar-title">Matéria viva.</h3>
+          <p class="pillar-description">
+            Os dados contam histórias sobre o que fomos e sinais sobre o que podemos ser.
+          </p>
+        </article>
+        <article class="pillar-cell">
+          <span class="section-kicker">04 / INFRAESTRUTURAS</span>
+          <h3 class="pillar-title">O invisível que sustenta tudo.</h3>
+          <p class="pillar-description">
+            O que é sólido raramente se vê. Construímos o que permite que o resto aconteça.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="manifesto-section manifesto-section-bordered">
+    <div class="page-container">
+      <div class="manifesto-panel uk-text-center">
+        <span class="section-kicker">05 / MANIFESTO</span>
+        <blockquote class="manifesto-quote">
+          “Não construímos para o agora. Construímos as condições para o que vem a seguir.”
+        </blockquote>
+        <cite class="manifesto-author">SPACEALL</cite>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing-section">
+    <div class="page-container">
+      <div class="closing-panel">
+        <div class="closing-grid">
+          <div class="closing-copy">
+            <span class="section-kicker"><span class="kicker-index">06</span> / Ecossistema</span>
+            <h2 class="section-title">Veja o manifesto em prática.</h2>
+            <p class="closing-lead">
+              Conheça as marcas do ecossistema ou fale diretamente com a nossa equipa.
             </p>
+          </div>
+          <div class="closing-actions">
+            <a class="uk-button botao-verde closing-btn" routerLink="/" fragment="marcas">
+              Explorar marcas
+              <span class="uk-margin-small-left" uk-icon="icon: arrow-right; ratio: 0.85" aria-hidden="true"></span>
+            </a>
+            <a class="btn-outline-clean closing-btn" routerLink="/contacto">
+              Falar connosco
+            </a>
+          </div>
         </div>
-    </header>
-
-    <section class="uk-container uk-section">
-        <div class="context-panel uk-padding-large">
-            <div class="uk-grid-large uk-flex-middle" uk-grid>
-                <div class="uk-width-2-5@m">
-                    <span class="section-kicker">01 / VISÃO</span>
-                    <h2 class="section-title uk-margin-small-top">O futuro não se espera. Constrói-se.</h2>
-                </div>
-                <div class="uk-width-3-5@m">
-                    <p class="context-text">
-                        Acreditamos numa tecnologia que não grita. Que sustenta, liga e amplia.
-                        Infraestruturas discretas. Sistemas que respiram. Dados que iluminam decisões.
-                    </p>
-                    <p class="context-text context-highlight uk-margin-remove-bottom">
-                        Não perseguimos tendências. Desenhamos estruturas capazes de as suportar.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="uk-container uk-section">
-        <div class="uk-grid-medium uk-child-width-1-3@m uk-grid-match" uk-grid>
-            <div>
-                <article class="uk-card uk-card-default uk-card-body differential-card">
-                    <span class="section-kicker">02 / INTELIGÊNCIA</span>
-                    <h3 class="uk-card-title pillar-title uk-margin-small-top">Clareza no meio da complexidade.</h3>
-                    <p class="pillar-description uk-margin-remove-bottom">A inteligência não é excesso. É a capacidade de ver o essencial e agir com precisão.</p>
-                </article>
-            </div>
-            <div>
-                <article class="uk-card uk-card-default uk-card-body differential-card">
-                    <span class="section-kicker">03 / DADOS</span>
-                    <h3 class="uk-card-title pillar-title uk-margin-small-top">Matéria viva.</h3>
-                    <p class="pillar-description uk-margin-remove-bottom">Os dados contam histórias sobre o que fomos e sinais sobre o que podemos ser.</p>
-                </article>
-            </div>
-            <div>
-                <article class="uk-card uk-card-default uk-card-body differential-card">
-                    <span class="section-kicker">04 / INFRAESTRUTURAS</span>
-                    <h3 class="uk-card-title pillar-title uk-margin-small-top">O invisível que sustenta tudo.</h3>
-                    <p class="pillar-description uk-margin-remove-bottom">O que é sólido raramente se vê. Construímos o que permite que o resto aconteça.</p>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <section class="uk-container uk-section">
-        <div class="manifesto-panel uk-padding-large uk-text-center">
-            <span class="section-kicker">05 / MANIFESTO</span>
-            <blockquote class="manifesto-quote uk-margin-medium-top uk-margin-medium-bottom">
-                “Não construímos para o agora. Construímos as condições para o que vem a seguir.”
-            </blockquote>
-            <cite class="manifesto-author">SPACEALL</cite>
-        </div>
-    </section>
+      </div>
+    </div>
+  </section>
 </main>
 
 <app-rodape></app-rodape>

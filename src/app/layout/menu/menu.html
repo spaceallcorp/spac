@@ -1,21 +1,24 @@
-<nav class="uk-navbar-container" uk-navbar>
+<nav class="uk-navbar-container site-navbar" uk-navbar>
   <div class="uk-container">
-    <div class="uk-navbar">
+    <div class="uk-navbar nav-inner">
 
       <div class="uk-navbar-left">
         <a class="uk-navbar-item uk-logo" routerLink="/" aria-label="Voltar ao início">
           <img src="img/logo-180x32-spaceall.png" alt="SPACEALL">
+          <span class="nav-logo-mark" aria-hidden="true">S/A · 001</span>
         </a>
       </div>
 
       <div class="uk-navbar-right">
-        <ul class="uk-navbar-nav uk-visible@m">
+        <ul class="uk-navbar-nav uk-visible@m nav-links">
           <li><a routerLink="/">Início</a></li>
+          <li><a routerLink="/" fragment="marcas">Marcas</a></li>
+          <li><a routerLink="/" fragment="infraestrutura">Infraestrutura</a></li>
           <li><a routerLink="/empresa">Manifesto</a></li>
-          <li><a routerLink="/contacto" style="color: #c4ff77 !important; font-weight: 700;">Contacto</a></li>
+          <li><a class="nav-cta-link" routerLink="/contacto">Contacto</a></li>
         </ul>
 
-        <a class="uk-navbar-toggle uk-hidden@m" uk-navbar-toggle-icon uk-toggle="target: #offcanvas-nav"></a>
+        <a class="uk-navbar-toggle uk-hidden@m nav-toggle" uk-navbar-toggle-icon uk-toggle="target: #offcanvas-nav" aria-label="Abrir menu"></a>
 
       </div>
 
@@ -24,19 +27,21 @@
 </nav>
 
 <div id="offcanvas-nav" uk-offcanvas="overlay: true">
-    <div class="uk-offcanvas-bar">
+  <div class="uk-offcanvas-bar offcanvas-panel">
 
-        <ul class="uk-nav uk-nav-default">
-            <li class="uk-margin-small-bottom">
-                <a class="uk-logo" routerLink="/" aria-label="Voltar ao início" uk-toggle="target: #offcanvas-nav">
-                    <img src="img/logo-180x32-spaceall.png" alt="SPACEALL" style="width: 150px;">
-                </a>
-            </li>
-            <li class="uk-nav-divider"></li>
-            <li uk-toggle="target: #offcanvas-nav"><a routerLink="/">Início</a></li>
-            <li uk-toggle="target: #offcanvas-nav"><a routerLink="/empresa">Manifesto</a></li>
-            <li uk-toggle="target: #offcanvas-nav"><a routerLink="/contacto" style="color: #c4ff77 !important; font-weight: 700;">Contacto</a></li>
-        </ul>
+    <ul class="uk-nav uk-nav-default offcanvas-links">
+      <li class="offcanvas-logo-item">
+        <a class="uk-logo" routerLink="/" aria-label="Voltar ao início" uk-toggle="target: #offcanvas-nav">
+          <img src="img/logo-180x32-spaceall.png" alt="SPACEALL">
+        </a>
+      </li>
+      <li class="offcanvas-divider"></li>
+      <li uk-toggle="target: #offcanvas-nav"><a routerLink="/">Início</a></li>
+      <li uk-toggle="target: #offcanvas-nav"><a routerLink="/" fragment="marcas">Marcas</a></li>
+      <li uk-toggle="target: #offcanvas-nav"><a routerLink="/" fragment="infraestrutura">Infraestrutura</a></li>
+      <li uk-toggle="target: #offcanvas-nav"><a routerLink="/empresa">Manifesto</a></li>
+      <li class="offcanvas-cta-item" uk-toggle="target: #offcanvas-nav"><a class="nav-cta-link" routerLink="/contacto">Contacto</a></li>
+    </ul>
 
-    </div>
+  </div>
 </div>

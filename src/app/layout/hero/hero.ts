@@ -1,8 +1,9 @@
 import { afterNextRender, Component, DestroyRef, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-hero',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './hero.html',
   styleUrl: './hero.css'
 })
@@ -32,22 +33,55 @@ export class Hero {
   readonly previousMessage = signal(-1);
 
   private readonly destroyRef = inject(DestroyRef);
+  private rotationTimer: ReturnType<typeof setInterval> | undefined;
+  private isBrowser = false;
 
   constructor() {
-    let rotationTimer: ReturnType<typeof setInterval> | undefined;
-
     afterNextRender(() => {
-      rotationTimer = setInterval(() => {
-        const nextMessage = (this.currentMessage() + 1) % this.messages.length;
-        this.previousMessage.set(this.currentMessage());
-        this.currentMessage.set(nextMessage);
-      }, 7000);
+      this.isBrowser = true;
+      this.startRotation();
     });
 
     this.destroyRef.onDestroy(() => {
-      if (rotationTimer !== undefined) {
-        clearInterval(rotationTimer);
-      }
+      this.stopRotation();
     });
+  }
+
+  selectMessage(index: number): void {
+    if (index === this.currentMessage() || index < 0 || index >= this.messages.length) {
+      return;
+    }
+    this.previousMessage.set(this.currentMessage());
+    this.currentMessage.set(index);
+    if (this.isBrowser) {
+      this.startRotation();
+    }
+  }
+
+  scrollToMarcas(event: Event): void {
+    if (typeof document === 'undefined') {
+      return;
+    }
+    const target = document.getElementById('marcas');
+    if (target) {
+      event.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  private startRotation(): void {
+    this.stopRotation();
+    this.rotationTimer = setInterval(() => {
+      const nextMessage = (this.currentMessage() + 1) % this.messages.length;
+      this.previousMessage.set(this.currentMessage());
+      this.currentMessage.set(nextMessage);
+    }, 7000);
+  }
+
+  private stopRotation(): void {
+    if (this.rotationTimer !== undefined) {
+      clearInterval(this.rotationTimer);
+      this.rotationTimer = undefined;
+    }
   }
 }

@@ -1,3 +1,266 @@
 <app-menu></app-menu>
 <app-hero></app-hero>
+
+<main class="home-main">
+  <div class="telemetry-strip" aria-hidden="true">
+    <div class="page-container telemetry-inner">
+      <span class="telemetry-brand"><i class="telemetry-dot"></i>SPACEALL / Sistema</span>
+      <span class="telemetry-items">
+        <span>Inteligência</span>
+        <span>Dados</span>
+        <span>Infraestruturas</span>
+      </span>
+      <span class="telemetry-loc">Luanda · Angola</span>
+    </div>
+  </div>
+
+  <!-- 01 / ECOSSISTEMA — Marcas em Grande Escala -->
+  <section id="marcas" class="brands-section" aria-labelledby="marcas-heading">
+    <div class="page-container">
+      <div class="section-header">
+        <div class="section-heading">
+          <p class="section-kicker"><span class="kicker-index">01</span> / Ecossistema</p>
+          <h2 id="marcas-heading" class="section-title">As nossas marcas.</h2>
+        </div>
+        <p class="section-lead">
+          Cada marca ocupa uma camada essencial do sistema — da nuvem à privacidade, das redes privadas às telecomunicações.
+        </p>
+      </div>
+
+      <ng-template #cardContent let-marca>
+        @if (marca.logo) {
+          <div class="brand-stage" [style.background-color]="marca.stageBg">
+            <img
+              class="brand-stage-img"
+              [src]="marca.logo"
+              [alt]="marca.nome"
+              loading="eager"
+            >
+            <span class="brand-stage-tag" aria-hidden="true">M/{{ marca.codigo }}</span>
+          </div>
+        } @else {
+          <div class="brand-stage brand-stage--typo" [style.background-color]="marca.stageBg">
+            <span class="brand-stage-tag" aria-hidden="true">M/{{ marca.codigo }}</span>
+            <span class="brand-typo-kicker">{{ marca.platform }}</span>
+            <span class="brand-typo-word">{{ marca.wordmarkLead }}<em>{{ marca.wordmarkTail }}</em></span>
+            <span class="brand-typo-line" aria-hidden="true"></span>
+            <span class="brand-typo-meta">Plataforma de telecomunicações</span>
+            <svg class="brand-typo-orbit" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+              <circle cx="200" cy="200" r="150" />
+              <circle cx="200" cy="200" r="112" />
+              <circle cx="200" cy="200" r="74" />
+              <path d="M200 36V364M36 200H364" />
+              <circle class="brand-typo-node" cx="200" cy="50" r="4" />
+            </svg>
+          </div>
+        }
+
+        <div class="brand-body">
+          <div class="brand-meta-row">
+            <span class="brand-meta">{{ marca.codigo }} / {{ marca.categoria }}</span>
+            @if (marca.url) {
+              <span class="brand-arrow" aria-hidden="true">↗</span>
+            } @else {
+              <span class="brand-status" aria-hidden="true"><i></i>SPACEALL</span>
+            }
+          </div>
+          <h3 class="brand-title">{{ marca.nome }}</h3>
+          <p class="brand-description">{{ marca.descricao }}</p>
+          <div class="brand-foot">
+            <span class="brand-domain">{{ marca.dominio }}</span>
+            @if (marca.url) {
+              <span class="brand-open">Abrir site</span>
+            } @else {
+              <span class="brand-open brand-open--static">Ecossistema</span>
+            }
+          </div>
+        </div>
+      </ng-template>
+
+      <div class="brands-grid">
+        @for (marca of marcas; track marca.codigo) {
+          @if (marca.url) {
+            <a
+              class="brand-card brand-card--link"
+              [href]="marca.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              [attr.aria-label]="marca.nome + ' — ' + marca.dominio"
+            >
+              <ng-container *ngTemplateOutlet="cardContent; context: { $implicit: marca }"></ng-container>
+            </a>
+          } @else {
+            <article class="brand-card brand-card--static" [attr.aria-label]="marca.nome + ' — ' + marca.dominio">
+              <ng-container *ngTemplateOutlet="cardContent; context: { $implicit: marca }"></ng-container>
+            </article>
+          }
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 / INFRAESTRUTURA — SPACEALL Infrastructure Projects -->
+  <section id="infraestrutura" class="infra-section" aria-labelledby="infra-heading">
+    <div class="page-container">
+      <div class="section-header">
+        <div class="section-heading">
+          <p class="section-kicker"><span class="kicker-index">02</span> / Infraestrutura</p>
+          <h2 id="infra-heading" class="section-title">SPACEALL Infrastructure Projects.</h2>
+        </div>
+        <p class="section-lead">
+          Infraestrutura física e de rede pensada para aproximar o processamento, os dados e os dispositivos do território onde operam.
+        </p>
+      </div>
+
+      <div class="infra-grid">
+        @for (projeto of projetosInfra; track projeto.codigo) {
+          <article class="infra-card" [attr.aria-labelledby]="'infra-' + projeto.codigo">
+            <div class="infra-visual">
+              <span class="infra-index">{{ projeto.codigo }}</span>
+              <span class="infra-kind">{{ projeto.categoria }}</span>
+
+              @if (projeto.arte === 'edge') {
+                <svg class="infra-art" viewBox="0 0 560 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                  <g class="art-guides">
+                    <path d="M60 262H500" />
+                    <path d="M60 274H500" />
+                    <path d="M120 88V262" />
+                    <path d="M440 88V262" />
+                    <path d="M60 100H500" />
+                  </g>
+                  <g class="art-rack">
+                    <rect x="218" y="92" width="36" height="154" />
+                    <rect x="262" y="92" width="36" height="154" />
+                    <rect x="306" y="92" width="36" height="154" />
+                    <path d="M218 116H254M218 140H254M218 164H254M218 188H254M218 212H254" />
+                    <path d="M262 116H298M262 140H298M262 164H298M262 188H298M262 212H298" />
+                    <path d="M306 116H342M306 140H342M306 164H342M306 188H342M306 212H342" />
+                  </g>
+                  <g class="art-leds">
+                    <rect x="226" y="102" width="6" height="6" />
+                    <rect x="270" y="102" width="6" height="6" />
+                    <rect x="314" y="102" width="6" height="6" />
+                    <rect x="226" y="126" width="6" height="6" />
+                    <rect x="270" y="126" width="6" height="6" />
+                    <rect x="314" y="126" width="6" height="6" />
+                  </g>
+                  <g class="art-links">
+                    <path class="art-link art-flow" d="M76 174H146L178 206H218" />
+                    <path class="art-link art-flow art-flow--slow" d="M488 128H436L400 164H342" />
+                    <path class="art-link" d="M218 232H178L146 250H76" />
+                    <path class="art-link" d="M342 232H400L436 250H488" />
+                  </g>
+                  <g class="art-nodes">
+                    <rect x="68" y="166" width="16" height="16" />
+                    <rect x="480" y="120" width="16" height="16" />
+                    <rect class="art-node--accent" x="68" y="242" width="16" height="16" />
+                    <rect class="art-node--accent art-blink" x="480" y="242" width="16" height="16" />
+                  </g>
+                  <circle class="art-orbit" cx="280" cy="170" r="126" stroke-dasharray="3 9" />
+                  <text class="art-label" x="64" y="64">EDGE / PROCESSAMENTO LOCAL</text>
+                  <text class="art-label art-label--right" x="496" y="64" text-anchor="end">DATA CENTER / P.01</text>
+                </svg>
+              } @else {
+                <svg class="infra-art" viewBox="0 0 560 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                  <g class="art-guides">
+                    <path d="M60 258H500" />
+                    <path d="M60 270H500" />
+                    <path d="M280 70V258" />
+                  </g>
+                  <g class="art-arcs">
+                    <path class="art-arc art-arc--1" d="M249 101A44 44 0 0 1 311 101" />
+                    <path class="art-arc art-arc--2" d="M233 71A78 78 0 0 1 327 71" />
+                    <path class="art-arc art-arc--3" d="M217 41A112 112 0 0 1 343 41" />
+                    <path class="art-arc art-arc--4" d="M201 11A146 146 0 0 1 359 11" />
+                  </g>
+                  <g class="art-gateway">
+                    <rect x="262" y="168" width="36" height="90" />
+                    <path d="M262 190H298M262 212H298M262 234H298" />
+                    <path d="M274 168V126H286V168" />
+                    <rect class="art-node--accent" x="272" y="114" width="16" height="16" />
+                  </g>
+                  <g class="art-links">
+                    <path class="art-link art-flow" d="M96 232H170L210 216H262" />
+                    <path class="art-link art-flow art-flow--slow" d="M464 206H410L370 190H298" />
+                    <path class="art-link" d="M152 176H210L236 196V210" />
+                    <path class="art-link" d="M420 160H370L340 182V204" />
+                  </g>
+                  <g class="art-nodes">
+                    <rect x="80" y="216" width="16" height="16" />
+                    <rect x="456" y="190" width="16" height="16" />
+                    <rect class="art-node--accent art-blink" x="136" y="160" width="16" height="16" />
+                    <rect class="art-node--accent" x="412" y="144" width="16" height="16" />
+                  </g>
+                  <text class="art-label" x="64" y="64">LORAWAN / REDE DE SENSORES</text>
+                  <text class="art-label art-label--right" x="496" y="64" text-anchor="end">LONG RANGE / P.02</text>
+                </svg>
+              }
+            </div>
+
+            <div class="infra-body">
+              <p class="infra-overline">SPACEALL Infrastructure Projects</p>
+              <h3 class="infra-title" [id]="'infra-' + projeto.codigo">{{ projeto.nome }}</h3>
+              <p class="infra-description">{{ projeto.descricao }}</p>
+              <ul class="infra-tags" aria-label="Capacidades">
+                @for (capacidade of projeto.capacidades; track capacidade) {
+                  <li>{{ capacidade }}</li>
+                }
+              </ul>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 / ABORDAGEM -->
+  <section id="abordagem" class="approach-section" aria-labelledby="abordagem-heading">
+    <div class="page-container">
+      <div class="section-header">
+        <div class="section-heading">
+          <p class="section-kicker"><span class="kicker-index">03</span> / Abordagem</p>
+          <h2 id="abordagem-heading" class="section-title">Arquitetura antes de ruído.</h2>
+        </div>
+        <p class="section-lead">
+          Projetamos tecnologia com clareza estrutural, soberania operacional e foco no longo prazo.
+        </p>
+      </div>
+
+      <div class="approach-grid">
+        @for (pilar of abordagem; track pilar.codigo) {
+          <article class="approach-cell">
+            <span class="approach-code">{{ pilar.codigo }}</span>
+            <h3 class="approach-title">{{ pilar.titulo }}</h3>
+            <p class="approach-description">{{ pilar.descricao }}</p>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 / CONTINUIDADE -->
+  <section class="closing-section" aria-labelledby="closing-heading">
+    <div class="page-container">
+      <div class="closing-panel">
+        <div class="closing-copy">
+          <p class="section-kicker"><span class="kicker-index">04</span> / Continuidade</p>
+          <h2 id="closing-heading" class="section-title">Construímos para o que vem a seguir.</h2>
+          <p class="closing-lead">
+            Fale connosco sobre as nossas marcas, parcerias estratégicas ou novos projetos.
+          </p>
+        </div>
+        <div class="closing-actions">
+          <a class="uk-button botao-verde closing-btn" routerLink="/contacto">
+            Falar connosco
+            <span class="uk-margin-small-left" uk-icon="icon: arrow-right; ratio: 0.85" aria-hidden="true"></span>
+          </a>
+          <a class="btn-outline-clean closing-btn" routerLink="/empresa">
+            Ler o manifesto
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
 <app-rodape></app-rodape>
