@@ -19,7 +19,7 @@
     <div class="page-container">
       <div class="section-header">
         <div class="section-heading">
-          <p class="section-kicker"><span class="kicker-index">01</span> / Ecossistema</p>
+          <p class="section-kicker">Ecossistema</p>
           <h2 id="marcas-heading" class="section-title">As nossas marcas.</h2>
         </div>
         <p class="section-lead">
@@ -36,13 +36,11 @@
               [alt]="marca.nome"
               loading="eager"
             >
+            <div class="brand-stage-overlay" aria-hidden="true"></div>
           </div>
         } @else {
           <div class="brand-stage brand-stage--typo" [style.background-color]="marca.stageBg">
-            <span class="brand-typo-kicker">{{ marca.platform }}</span>
             <span class="brand-typo-word">{{ marca.wordmarkLead }}<em>{{ marca.wordmarkTail }}</em></span>
-            <span class="brand-typo-line" aria-hidden="true"></span>
-            <span class="brand-typo-meta">Plataforma de telecomunicações</span>
             <svg class="brand-typo-orbit" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
               <circle cx="200" cy="200" r="150" />
               <circle cx="200" cy="200" r="112" />
@@ -50,23 +48,22 @@
               <path d="M200 36V364M36 200H364" />
               <circle class="brand-typo-node" cx="200" cy="50" r="4" />
             </svg>
+            <div class="brand-stage-overlay" aria-hidden="true"></div>
           </div>
         }
 
         <div class="brand-body">
-          <div class="brand-title-row">
-            <h3 class="brand-title">{{ marca.nome }}</h3>
-            <button
-              type="button"
-              class="brand-toggle"
-              [attr.aria-label]="(isMarcaAberta(marca.codigo) ? 'Fechar' : 'Ver mais') + ' ' + marca.nome"
-              [attr.aria-expanded]="isMarcaAberta(marca.codigo)"
-              (click)="toggleMarca(marca.codigo)"
-            >
-              <span class="brand-toggle-icon">{{ isMarcaAberta(marca.codigo) ? '−' : '+' }}</span>
-              <span class="brand-toggle-label">Ver mais</span>
-            </button>
-          </div>
+          <h3 class="brand-title">{{ marca.nome }}</h3>
+          <button
+            type="button"
+            class="brand-toggle"
+            [attr.aria-label]="(isMarcaAberta(marca.codigo) ? 'Fechar' : 'Ver mais') + ' ' + marca.nome"
+            [attr.aria-expanded]="isMarcaAberta(marca.codigo)"
+            (click)="toggleMarca(marca.codigo)"
+          >
+            <span class="brand-toggle-icon">{{ isMarcaAberta(marca.codigo) ? '−' : '+' }}</span>
+            <span class="brand-toggle-label">Ver mais</span>
+          </button>
           <div class="brand-collapse" [class.is-open]="isMarcaAberta(marca.codigo)">
             <div class="brand-collapse-inner">
               <p class="brand-description">{{ marca.descricao }}</p>
@@ -98,7 +95,7 @@
     <div class="container-wide">
       <div class="section-header">
         <div class="section-heading">
-          <p class="section-kicker"><span class="kicker-index">02</span> / Projetos</p>
+          <p class="section-kicker">Projetos</p>
           <h2 id="oper-heading" class="section-title">Engenharia Omnidirecional</h2>
         </div>
         <p class="section-lead">
@@ -324,7 +321,7 @@
     <div class="page-container">
       <div class="section-header">
         <div class="section-heading">
-          <p class="section-kicker"><span class="kicker-index">03</span> / Abordagem</p>
+          <p class="section-kicker">Abordagem</p>
           <h2 id="abordagem-heading" class="section-title">Arquitetura antes de ruído.</h2>
         </div>
         <p class="section-lead">
@@ -349,7 +346,7 @@
     <div class="page-container">
       <div class="closing-panel">
         <div class="closing-copy">
-          <p class="section-kicker"><span class="kicker-index">04</span> / Continuidade</p>
+          <p class="section-kicker">Continuidade</p>
           <h2 id="closing-heading" class="section-title">Construímos para o que vem a seguir.</h2>
           <p class="closing-lead">
             Fale connosco sobre as nossas marcas, parcerias estratégicas ou novos projetos.
