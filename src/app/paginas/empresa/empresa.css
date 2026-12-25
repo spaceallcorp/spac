@@ -13,7 +13,7 @@
 
 /* Banner */
 :host .page-banner {
-  --banner-image: url('/img/cover.png');
+  --banner-image: url('/img/connectivity-spaceall.jpg');
   position: relative;
   overflow: hidden;
   border-bottom: 1px solid var(--line);

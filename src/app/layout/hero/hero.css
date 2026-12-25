@@ -37,7 +37,7 @@
   position: absolute;
   inset: 0;
   z-index: -3;
-  background: url('/img/cover.png') right center / cover no-repeat;
+  background: url('/img/connectivity-spaceall.jpg') right center / cover no-repeat;
   opacity: 0.5;
   filter: grayscale(0.35) contrast(1) brightness(0.95);
   -webkit-mask-image: linear-gradient(90deg, transparent 5%, rgba(0, 0, 0, 0.3) 42%, rgba(0, 0, 0, 0.78) 100%);
