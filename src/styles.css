@@ -363,3 +363,20 @@ button:focus-visible {
 .botao-verde.hero-primary-btn:hover [uk-icon] {
     transform: translateY(3px);
 }
+
+/* Botões não podem exceder a tela em mobile */
+@media (max-width: 719px) {
+    .uk-button,
+    .botao-verde,
+    .hero-primary-btn,
+    .hero-secondary-link,
+    .closing-btn,
+    .submit-button,
+    .brand-toggle,
+    .quick-pill {
+        max-width: 100%;
+        white-space: normal;
+        overflow-wrap: break-word;
+        padding-inline: 16px;
+    }
+}

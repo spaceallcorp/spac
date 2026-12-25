@@ -396,6 +396,9 @@
   .hero-primary-btn,
   .hero-secondary-link {
     width: 100%;
+    box-sizing: border-box;
+    white-space: normal;
+    padding-inline: 16px;
   }
 }
 

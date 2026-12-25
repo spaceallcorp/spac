@@ -886,6 +886,22 @@
   .oper-items {
     grid-template-columns: 1fr;
   }
+
+  .oper-status {
+    white-space: normal;
+  }
+
+  .oper-cat-head {
+    flex-wrap: wrap;
+  }
+
+  .oper-cat-name {
+    overflow-wrap: break-word;
+  }
+
+  .oper-result-id {
+    overflow-wrap: break-word;
+  }
 }
 
 @media (max-width: 719px) {
@@ -910,6 +926,7 @@
 
   .closing-btn {
     width: 100%;
+    box-sizing: border-box;
   }
 }
 
