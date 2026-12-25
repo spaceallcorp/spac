@@ -15,11 +15,6 @@
   padding-inline: clamp(20px, 4vw, 40px);
 }
 
-/* Wide container — maior amplitude com margens laterais, sem caixa estreita */
-.container-wide {
-  margin: 0;
-  padding-inline: clamp(16px, 3.5vw, 52px);
-}
 
 /* Telemetry strip */
 .telemetry-strip {
