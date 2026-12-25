@@ -36,7 +36,7 @@ export interface ProjetoArea {
   detalhe?: string;
   status: string;
   statusTag: 'operacao' | 'construcao' | 'beta' | 'expansao';
-  arte: 'edge' | 'lorawan' | 'comsig';
+  arte: 'edge' | 'lorawan' | 'vpn' | 'mesh' | 'comsig';
 }
 
 export interface AreaProjeto {
@@ -165,7 +165,7 @@ export class Inicio {
           unidade: 'utilizadores',
           status: 'Em operação',
           statusTag: 'operacao',
-          arte: 'lorawan',
+          arte: 'vpn',
           resumo: 'Usuários em mais de 10 países.'
         },
         {
@@ -175,7 +175,7 @@ export class Inicio {
           unidade: 'cobertura',
           status: 'Em expansão',
           statusTag: 'expansao',
-          arte: 'lorawan',
+          arte: 'mesh',
           resumo: 'Redes mesh com subscrição única e múltiplos serviços.',
           detalhe: 'Spaceall Text · Spaceall Vision · Spaceall Talk — mais de 14 km de cobertura em Luanda e em expansão.'
         }

@@ -179,30 +179,102 @@
         </svg>
       </ng-template>
 
+      <ng-template #artVpn>
+        <svg class="proj-art proj-art--vpn" viewBox="0 0 560 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <g class="art-guides">
+            <path d="M60 262H500" />
+            <path d="M60 274H500" />
+            <path d="M280 72V262" />
+          </g>
+          <g class="art-endpoints">
+            <rect x="74" y="130" width="30" height="78" />
+            <rect x="456" y="130" width="30" height="78" />
+            <path class="art-node--accent" d="M96 172h-22M141 172H120" />
+            <path class="art-node--accent" d="M464 172h22M441 172h-22" />
+          </g>
+          <g class="art-tunnel">
+            <path d="M178 186H212L248 172H312L348 186H382" />
+            <path class="art-link art-flow" d="M178 170H212L248 156H312L348 170H382" />
+            <path class="art-link art-flow art-flow--slow" d="M178 202H212L248 188H312L348 202H382" />
+          </g>
+          <g class="art-lock">
+            <path d="M280 128v-10a22 22 0 0 1 44 0v10" />
+            <rect x="260" y="128" width="64" height="88" />
+            <path d="M280 150v22" />
+            <circle class="art-node--accent" cx="280" cy="182" r="8" />
+          </g>
+          <g class="art-nodes">
+            <rect x="96" y="226" width="16" height="16" />
+            <rect x="448" y="226" width="16" height="16" />
+            <rect class="art-node--accent art-blink" x="280" y="82" width="16" height="16" />
+          </g>
+        </svg>
+      </ng-template>
+
+      <ng-template #artMesh>
+        <svg class="proj-art proj-art--mesh" viewBox="0 0 560 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <g class="art-guides">
+            <path d="M60 262H500" />
+            <path d="M60 274H500" />
+            <path d="M280 70V262" />
+          </g>
+          <g class="art-arcs">
+            <path class="art-arc art-arc--1" d="M249 96A44 44 0 0 1 311 96" />
+            <path class="art-arc art-arc--2" d="M231 66A82 82 0 0 1 329 66" />
+            <path class="art-arc art-arc--3" d="M213 36A120 120 0 0 1 347 36" />
+          </g>
+          <g class="art-hub">
+            <rect x="256" y="150" width="48" height="112" />
+            <path d="M268 172H292M268 194H292M268 216H292M268 238H292" />
+            <rect class="art-node--accent art-blink" x="268" y="122" width="24" height="24" />
+          </g>
+          <g class="art-links">
+            <path class="art-link art-flow" d="M112 200H188L218 184H256" />
+            <path class="art-link art-flow" d="M448 200H372L342 184H304" />
+            <path class="art-link art-flow art-flow--slow" d="M96 128H150L182 108H256" />
+            <path class="art-link art-flow art-flow--slow" d="M464 128H410L378 108H304" />
+          </g>
+          <g class="art-nodes">
+            <rect x="96" y="184" width="16" height="16" />
+            <rect x="448" y="184" width="16" height="16" />
+            <rect x="80" y="112" width="16" height="16" />
+            <rect x="464" y="112" width="16" height="16" />
+            <rect class="art-node--accent" x="136" y="96" width="16" height="16" />
+            <rect class="art-node--accent" x="408" y="96" width="16" height="16" />
+          </g>
+        </svg>
+      </ng-template>
+
       <ng-template #artComsig>
         <svg class="proj-art proj-art--comsig" viewBox="0 0 560 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
           <g class="art-guides">
             <path d="M60 262H500" />
             <path d="M60 274H500" />
-            <path d="M280 88V262" />
           </g>
-          <g class="art-arcs">
-            <path class="art-arc art-arc--1" d="M249 101A44 44 0 0 1 311 101" />
-            <path class="art-arc art-arc--2" d="M233 71A78 78 0 0 1 327 71" />
-            <path class="art-arc art-arc--3" d="M217 41A112 112 0 0 1 343 41" />
+          <g class="art-tower">
+            <path d="M280 250V74" />
+            <path d="M264 250H296M256 226H304M268 202H292M280 74v28" />
+            <path d="M264 102H296L262 150H298" />
+            <rect class="art-node--accent art-blink" x="272" y="52" width="16" height="16" />
           </g>
-          <g class="art-rack">
-            <rect x="250" y="168" width="60" height="94" />
-            <path d="M262 190H298M262 212H298M262 234H298" />
+          <g class="art-signal">
+            <path class="art-arc art-arc--1" d="M246 118A40 40 0 0 1 314 118" />
+            <path class="art-arc art-arc--2" d="M226 88A80 80 0 0 1 334 88" />
+            <path class="art-arc art-arc--3" d="M206 58A120 120 0 0 1 354 58" />
+            <path class="art-arc art-arc--4 art-flow" d="M186 28A160 160 0 0 1 374 28" />
           </g>
-          <g class="art-links">
-            <path class="art-link art-flow" d="M110 150H180L210 130H250" />
-            <path class="art-link art-flow art-flow--slow" d="M450 150H380L350 130H310" />
+          <g class="art-lock">
+            <rect x="250" y="168" width="60" height="82" />
+            <path d="M250 188h60M262 206h36" />
+            <path class="art-node--accent" d="M270 168v-8a14 14 0 0 1 28 0v8" />
+            <path class="art-link art-flow" d="M310 222H380L410 206H460" />
+            <path class="art-link art-flow art-flow--slow" d="M250 222H180L150 206H100" />
           </g>
           <g class="art-nodes">
-            <rect x="96" y="142" width="16" height="16" />
-            <rect x="448" y="142" width="16" height="16" />
-            <rect class="art-node--accent art-blink" x="280" y="120" width="16" height="16" />
+            <rect x="100" y="198" width="16" height="16" />
+            <rect x="444" y="198" width="16" height="16" />
+            <rect class="art-node--accent" x="150" y="118" width="16" height="16" />
+            <rect class="art-node--accent art-blink" x="394" y="118" width="16" height="16" />
           </g>
         </svg>
       </ng-template>
@@ -244,7 +316,9 @@
                   <div class="oper-visual">
                     <ng-container *ngTemplateOutlet="
                       proj.arte === 'edge' ? artEdge :
-                      proj.arte === 'lorawan' ? artLorawan : artComsig
+                      proj.arte === 'lorawan' ? artLorawan :
+                      proj.arte === 'vpn' ? artVpn :
+                      proj.arte === 'mesh' ? artMesh : artComsig
                     "></ng-container>
                   </div>
                   <div class="oper-body">

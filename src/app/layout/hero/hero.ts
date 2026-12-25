@@ -13,19 +13,19 @@ export class Hero {
       prefix: 'Construindo a vantagem estratégica de ',
       highlight: 'Angola',
       suffix: ' face à região e ao mundo.',
-      description: 'Engenharia omnidirecional — do sensor ao próximo, do off-grid ao global.'
+      description: 'Engenharia omnidirecional.'
     },
     {
       prefix: 'Infraestrutura como matéria-prima ',
       highlight: 'para o futuro',
       suffix: '.',
-      description: 'Não os guardamos apenas. Damos-lhes caminho, contexto e direção.'
+      description: 'Planejamento, contextualização e execução.'
     },
     {
       prefix: 'Sistemas para um amanhã ',
       highlight: 'aberto',
       suffix: '.',
-      description: 'Tecnologia como estrutura. Visão como método. O resto é consequência.'
+      description: 'Tecnologia como estrutura. Engenharia como método. Progresso e desenvolvimento comoconsequência.'
     }
   ];
 

@@ -278,10 +278,10 @@
 .brand-typo-word {
   color: var(--text);
   font-family: var(--display);
-  font-size: clamp(2rem, 4.6vw, 3.6rem);
+  font-size: clamp(1.3rem, 2.4vw, 1.9rem);
   font-weight: 700;
   letter-spacing: -0.02em;
-  line-height: 0.9;
+  line-height: 1;
 }
 
 .brand-typo-word em {
