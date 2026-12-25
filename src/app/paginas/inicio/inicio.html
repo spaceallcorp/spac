@@ -285,8 +285,12 @@
       </div>
 
       <div class="oper-items oper-items--projetos">
-        @for (proj of areaProjetos.projetos; track proj.nome) {
+        @for (proj of areaProjetos.projetos; track proj.nome; let i = $index) {
           <article class="oper-item">
+            <div class="oper-cat-head">
+              <span class="oper-cat-name">{{ proj.categoria }}</span>
+              <span class="oper-cat-index">0{{ i + 1 }}</span>
+            </div>
             <div class="oper-visual">
               <ng-container *ngTemplateOutlet="
                 proj.arte === 'edge' ? artEdge :
@@ -296,7 +300,6 @@
               "></ng-container>
             </div>
             <div class="oper-body">
-              <span class="oper-categoria">{{ proj.categoria }}</span>
               <h3 class="oper-nome">{{ proj.nome }}</h3>
               <div class="oper-result">
                 <div class="oper-result-big">
