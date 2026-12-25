@@ -51,7 +51,7 @@ export class Inicio {
     {
       codigo: '01',
       categoria: 'Cloud & Alojamento',
-      nome: 'Fluxo Digital',
+      nome: 'Fluxodigital',
       url: 'https://fluxo-digital.com',
       dominio: 'fluxo-digital.com',
       logo: '/img/marcas/fluxo-digital-logo.jpg',

@@ -27,7 +27,7 @@ export class Contacto {
 
     this.meta.addTag({
       name: 'keywords',
-      content: 'Contacto SPACEALL, Fluxo Digital, AngolanVPN, Vextn, parcerias'
+      content: 'Contacto SPACEALL, Fluxodigital, AngolanVPN, Vextn, parcerias'
     });
 
     this.meta.addTag({

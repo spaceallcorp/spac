@@ -328,7 +328,7 @@
 
 .brand-title {
   margin: 0 0 16px;
-  color: var(--text);
+  color: var(--acid);
   font-family: var(--display);
   font-size: clamp(1.6rem, 2.2vw, 2rem);
   font-weight: 600;
@@ -463,9 +463,11 @@
   border: 1px solid var(--line);
   background-color: var(--graphite);
   background-image:
+    url('/img/unsplash-server-room.jpg'),
     linear-gradient(rgba(213, 228, 219, 0.04) 1px, transparent 1px),
     linear-gradient(90deg, rgba(213, 228, 219, 0.04) 1px, transparent 1px);
-  background-size: 64px 64px;
+  background-size: cover, 64px 64px, 64px 64px;
+  background-position: center, center, center;
 }
 
 .closing-panel::before {
@@ -478,8 +480,17 @@
   content: '';
 }
 
+.closing-panel::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5, 6, 7, 0.82) 0%, rgba(5, 6, 7, 0.6) 55%, rgba(5, 6, 7, 0.88) 100%);
+  content: '';
+  pointer-events: none;
+}
+
 .closing-copy {
   position: relative;
+  z-index: 1;
   max-width: 680px;
 }
 
@@ -492,6 +503,7 @@
 
 .closing-actions {
   position: relative;
+  z-index: 1;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
