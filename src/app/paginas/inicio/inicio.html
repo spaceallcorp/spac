@@ -279,74 +279,45 @@
         </svg>
       </ng-template>
 
-      <!-- Tab switcher -->
-      <div class="oper-tabs" role="tablist" aria-label="Áreas de projetos">
-        @for (area of areasProjeto; track area.nome; let i = $index) {
-          <button
-            type="button"
-            class="oper-tab"
-            role="tab"
-            [class.is-active]="activeArea() === i"
-            [attr.aria-selected]="activeArea() === i"
-            (click)="selectArea(i)"
-          >
-            <span class="oper-tab-name">{{ area.nome }}</span>
-            <span class="oper-tab-count">{{ area.projetos.length }}</span>
-          </button>
-        }
+      <div class="oper-area-head">
+        <span class="oper-area-name">{{ areaProjetos.nome }}</span>
+        <span class="oper-area-tagline">{{ areaProjetos.tagline }}</span>
       </div>
 
-      <div class="oper-dock">
-        @for (area of areasProjeto; track area.nome; let i = $index) {
-          <div
-            class="oper-pane"
-            role="tabpanel"
-            [class.is-active]="activeArea() === i"
-            [class.is-previous]="previousArea() === i"
-            [attr.aria-hidden]="activeArea() !== i"
-          >
-            <div class="oper-area-head">
-              <span class="oper-area-name">{{ area.nome }}</span>
-              <span class="oper-area-tagline">{{ area.tagline }}</span>
+      <div class="oper-items oper-items--projetos">
+        @for (proj of areaProjetos.projetos; track proj.nome) {
+          <article class="oper-item">
+            <div class="oper-visual">
+              <ng-container *ngTemplateOutlet="
+                proj.arte === 'edge' ? artEdge :
+                proj.arte === 'lorawan' ? artLorawan :
+                proj.arte === 'vpn' ? artVpn :
+                proj.arte === 'mesh' ? artMesh : artComsig
+              "></ng-container>
             </div>
-
-            <div class="oper-items oper-items--{{ area.nome.toLowerCase() }}">
-              @for (proj of area.projetos; track proj.nome) {
-                <article class="oper-item">
-                  <div class="oper-visual">
-                    <ng-container *ngTemplateOutlet="
-                      proj.arte === 'edge' ? artEdge :
-                      proj.arte === 'lorawan' ? artLorawan :
-                      proj.arte === 'vpn' ? artVpn :
-                      proj.arte === 'mesh' ? artMesh : artComsig
-                    "></ng-container>
-                  </div>
-                  <div class="oper-body">
-                    <span class="oper-categoria">{{ proj.categoria }}</span>
-                    <h3 class="oper-nome">{{ proj.nome }}</h3>
-                    <div class="oper-result">
-                      <div class="oper-result-big">
-                        <span class="oper-result-num">{{ proj.numero }}</span>
-                        @if (proj.unidade) {
-                          <span class="oper-result-unit">{{ proj.unidade }}</span>
-                        }
-                        @if (proj.id) {
-                          <span class="oper-result-id">{{ proj.id }}</span>
-                        }
-                      </div>
-                      <span class="oper-status oper-status--{{ proj.statusTag }}">{{ proj.status }}</span>
-                    </div>
-                    <p class="oper-resumo">
-                      {{ proj.resumo }}
-                      @if (proj.detalhe) {
-                        <span class="oper-item-detail">{{ proj.detalhe }}</span>
-                      }
-                    </p>
-                  </div>
-                </article>
-              }
+            <div class="oper-body">
+              <span class="oper-categoria">{{ proj.categoria }}</span>
+              <h3 class="oper-nome">{{ proj.nome }}</h3>
+              <div class="oper-result">
+                <div class="oper-result-big">
+                  <span class="oper-result-num">{{ proj.numero }}</span>
+                  @if (proj.unidade) {
+                    <span class="oper-result-unit">{{ proj.unidade }}</span>
+                  }
+                  @if (proj.id) {
+                    <span class="oper-result-id">{{ proj.id }}</span>
+                  }
+                </div>
+                <span class="oper-status oper-status--{{ proj.statusTag }}">{{ proj.status }}</span>
+              </div>
+              <p class="oper-resumo">
+                {{ proj.resumo }}
+                @if (proj.detalhe) {
+                  <span class="oper-item-detail">{{ proj.detalhe }}</span>
+                }
+              </p>
             </div>
-          </div>
+          </article>
         }
       </div>
 

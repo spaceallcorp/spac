@@ -1,4 +1,4 @@
-import { afterNextRender, Component, DestroyRef, inject, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { Meta, Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
@@ -114,74 +114,65 @@ export class Inicio {
     }
   ];
 
-  readonly areasProjeto: AreaProjeto[] = [
-    {
-      nome: 'Software',
-      tagline: 'Inteligência e Dados',
-      projetos: [
-        {
-          categoria: 'Comunicação',
-          nome: 'COMSigma-OS',
-          numero: 'B',
-          unidade: 'beta',
-          status: 'Em fase beta',
-          statusTag: 'beta',
-          arte: 'comsig',
-          resumo: 'Sistemas de comunicação off-grid com encriptação de nível militar.',
-          detalhe: 'Software — Inteligência e Dados'
-        }
-      ]
-    },
-    {
-      nome: 'Infraestrutura',
-      tagline: 'Computação · Rede · Acesso',
-      projetos: [
-        {
-          categoria: 'Computação',
-          nome: 'Edge DataCenters',
-          id: 'spac-edc-la01',
-          numero: '01',
-          unidade: 'site edge',
-          status: 'Em construção',
-          statusTag: 'construcao',
-          arte: 'edge',
-          resumo: 'Data center edge junto à origem dos dados, em Morro Bento.',
-          detalhe: 'Parceiro: Envictus Networks'
-        },
-        {
-          categoria: 'Rede',
-          nome: 'vextn',
-          numero: '02/03',
-          unidade: 'nós em operação',
-          status: 'Em operação',
-          statusTag: 'operacao',
-          arte: 'lorawan',
-          resumo: 'Nós luanda01 e luanda02 em operação; luanda03 em construção.'
-        },
-        {
-          categoria: 'Rede',
-          nome: 'AngolanVPN',
-          numero: '+500',
-          unidade: 'utilizadores',
-          status: 'Em operação',
-          statusTag: 'operacao',
-          arte: 'vpn',
-          resumo: 'Usuários em mais de 10 países.'
-        },
-        {
-          categoria: 'Acesso',
-          nome: 'SpaceallID',
-          numero: '+14 km',
-          unidade: 'cobertura',
-          status: 'Em expansão',
-          statusTag: 'expansao',
-          arte: 'mesh',
-          resumo: 'Redes mesh com subscrição única e múltiplos serviços.',
-          detalhe: 'Spaceall Text · Spaceall Vision · Spaceall Talk — mais de 14 km de cobertura em Luanda e em expansão.'
-        }
-      ]
-    }
-  ];
+  readonly areaProjetos: AreaProjeto = {
+    nome: 'Software & Infraestrutura',
+    tagline: 'Inteligência · Computação · Rede · Acesso',
+    projetos: [
+      {
+        categoria: 'Software',
+        nome: 'COMSigma-OS',
+        numero: 'B',
+        unidade: 'beta',
+        status: 'Em fase beta',
+        statusTag: 'beta',
+        arte: 'comsig',
+        resumo: 'Sistemas de comunicação off-grid com encriptação de nível militar.'
+      },
+      {
+        categoria: 'Computação',
+        nome: 'Edge DataCenters',
+        id: 'spac-edc-la01',
+        numero: '01',
+        unidade: 'site edge',
+        status: 'Em construção',
+        statusTag: 'construcao',
+        arte: 'edge',
+        resumo: 'Data center edge junto à origem dos dados, em Morro Bento.',
+        detalhe: 'Parceiro: Envictus Networks'
+      },
+      {
+        categoria: 'Rede',
+        nome: 'vextn',
+        numero: '02/03',
+        unidade: 'nós em operação',
+        status: 'Em operação',
+        statusTag: 'operacao',
+        arte: 'lorawan',
+        resumo: 'Nós luanda01 e luanda02 em operação; luanda03 em construção.'
+      },
+      {
+        categoria: 'Rede',
+        nome: 'AngolanVPN',
+        numero: '+500',
+        unidade: 'utilizadores',
+        status: 'Em operação',
+        statusTag: 'operacao',
+        arte: 'vpn',
+        resumo: 'Usuários em mais de 10 países.'
+      },
+      {
+        categoria: 'Acesso',
+        nome: 'SpaceallID',
+        numero: '+14 km',
+        unidade: 'cobertura',
+        status: 'Em expansão',
+        statusTag: 'expansao',
+        arte: 'mesh',
+        resumo: 'Redes mesh com subscrição única e múltiplos serviços.',
+        detalhe: 'Spaceall Text · Spaceall Vision · Spaceall Talk — mais de 14 km de cobertura em Luanda e em expansão.'
+      }
+    ]
+  };
 
   readonly unidadesNegocio: ProjetoArea[] = [
     {
@@ -202,16 +193,8 @@ export class Inicio {
     'StatusCo'
   ];
 
-  // Tabs das áreas de projetos com rotação automática
-  readonly activeArea = signal(0);
-  readonly previousArea = signal(-1);
-
   // Dropdowns das marcas
   readonly marcasAbertas: Record<string, boolean> = {};
-
-  private readonly destroyRef = inject(DestroyRef);
-  private rotationTimer: ReturnType<typeof setInterval> | undefined;
-  private isBrowser = false;
 
   toggleMarca(codigo: string): void {
     this.marcasAbertas[codigo] = !this.marcasAbertas[codigo];
@@ -221,47 +204,11 @@ export class Inicio {
     return !!this.marcasAbertas[codigo];
   }
 
-  selectArea(index: number): void {
-    if (index === this.activeArea() || index < 0 || index >= this.areasProjeto.length) {
-      return;
-    }
-    this.previousArea.set(this.activeArea());
-    this.activeArea.set(index);
-    if (this.isBrowser) {
-      this.startAreaRotation();
-    }
-  }
-
-  private startAreaRotation(): void {
-    this.stopAreaRotation();
-    this.rotationTimer = setInterval(() => {
-      const next = (this.activeArea() + 1) % this.areasProjeto.length;
-      this.previousArea.set(this.activeArea());
-      this.activeArea.set(next);
-    }, 3000);
-  }
-
-  private stopAreaRotation(): void {
-    if (this.rotationTimer !== undefined) {
-      clearInterval(this.rotationTimer);
-      this.rotationTimer = undefined;
-    }
-  }
-
   constructor(
     private meta: Meta,
     private title: Title
   ) {
     this.title.setTitle('SPACEALL | Inteligência. Dados. Infraestruturas.');
-
-    afterNextRender(() => {
-      this.isBrowser = true;
-      this.startAreaRotation();
-    });
-
-    this.destroyRef.onDestroy(() => {
-      this.stopAreaRotation();
-    });
 
     this.meta.addTag({
       name: 'description',
