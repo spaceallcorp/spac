@@ -20,11 +20,6 @@ export interface GrupoMarca {
   wordmarkTail?: string;
 }
 
-export interface PilarAbordagem {
-  codigo: string;
-  titulo: string;
-  descricao: string;
-}
 
 export interface ProjetoArea {
   categoria: string;
@@ -85,23 +80,6 @@ export class Inicio {
     },
   ];
 
-  readonly abordagem: PilarAbordagem[] = [
-    {
-      codigo: '01',
-      titulo: 'Inteligência',
-      descricao: 'Sistemas pensados para trazer clareza à complexidade e sustentar decisões críticas com precisão.'
-    },
-    {
-      codigo: '02',
-      titulo: 'Dados',
-      descricao: 'Tratamos os dados como matéria viva — estruturados com contexto, soberania e direção.'
-    },
-    {
-      codigo: '03',
-      titulo: 'Infraestruturas',
-      descricao: 'Construímos as fundações discretas e resilientes que permitem a marcas e organizações escalar.'
-    }
-  ];
 
   readonly areaProjetos: AreaProjeto = {
     nome: 'Software & Infraestrutura',
