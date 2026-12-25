@@ -468,6 +468,13 @@
     linear-gradient(90deg, rgba(213, 228, 219, 0.04) 1px, transparent 1px);
   background-size: cover, 64px 64px, 64px 64px;
   background-position: center, center, center;
+  background-attachment: fixed, scroll, scroll;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .closing-panel {
+    background-attachment: scroll;
+  }
 }
 
 .closing-panel::before {
