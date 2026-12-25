@@ -14,83 +14,7 @@
     </div>
   </div>
 
-  <!-- 01 / ECOSSISTEMA — Marcas em Grande Escala -->
-  <section id="marcas" class="brands-section" aria-labelledby="marcas-heading">
-    <div class="page-container">
-      <div class="section-header">
-        <div class="section-heading">
-          <p class="section-kicker">Ecossistema</p>
-          <h2 id="marcas-heading" class="section-title">As nossas marcas.</h2>
-        </div>
-        <p class="section-lead">
-          Cada marca ocupa uma camada essencial do sistema — da nuvem à privacidade, das redes privadas às telecomunicações.
-        </p>
-      </div>
-
-      <ng-template #cardContent let-marca>
-        @if (marca.logo) {
-          <div class="brand-stage" [style.background-color]="marca.stageBg">
-            <img
-              class="brand-stage-img"
-              [src]="marca.logo"
-              [alt]="marca.nome"
-              loading="eager"
-            >
-            <div class="brand-stage-overlay" aria-hidden="true"></div>
-          </div>
-        } @else {
-          <div class="brand-stage brand-stage--typo" [style.background-color]="marca.stageBg">
-            <span class="brand-typo-word">{{ marca.wordmarkLead }}<em>{{ marca.wordmarkTail }}</em></span>
-            <svg class="brand-typo-orbit" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
-              <circle cx="200" cy="200" r="150" />
-              <circle cx="200" cy="200" r="112" />
-              <circle cx="200" cy="200" r="74" />
-              <path d="M200 36V364M36 200H364" />
-              <circle class="brand-typo-node" cx="200" cy="50" r="4" />
-            </svg>
-            <div class="brand-stage-overlay" aria-hidden="true"></div>
-          </div>
-        }
-
-        <div class="brand-body">
-          <h3 class="brand-title">{{ marca.nome }}</h3>
-          <button
-            type="button"
-            class="brand-toggle"
-            [attr.aria-label]="(isMarcaAberta(marca.codigo) ? 'Fechar' : 'Ver mais') + ' ' + marca.nome"
-            [attr.aria-expanded]="isMarcaAberta(marca.codigo)"
-            (click)="toggleMarca(marca.codigo)"
-          >
-            <span class="brand-toggle-icon">{{ isMarcaAberta(marca.codigo) ? '−' : '+' }}</span>
-            <span class="brand-toggle-label">Ver mais</span>
-          </button>
-          <div class="brand-collapse" [class.is-open]="isMarcaAberta(marca.codigo)">
-            <div class="brand-collapse-inner">
-              <p class="brand-description">{{ marca.descricao }}</p>
-              <div class="brand-foot">
-                <span class="brand-domain">{{ marca.dominio }}</span>
-                @if (marca.url) {
-                  <a class="brand-open" [href]="marca.url" target="_blank" rel="noopener noreferrer">Abrir site ↗</a>
-                } @else {
-                  <span class="brand-open brand-open--static">Ecossistema</span>
-                }
-              </div>
-            </div>
-          </div>
-        </div>
-      </ng-template>
-
-      <div class="brands-grid">
-        @for (marca of marcas; track marca.codigo) {
-          <article class="brand-card" [class.is-open]="isMarcaAberta(marca.codigo)" [attr.aria-label]="marca.nome + ' — ' + marca.dominio">
-            <ng-container *ngTemplateOutlet="cardContent; context: { $implicit: marca }"></ng-container>
-          </article>
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- 02 / PROJETOS — Engenharia Omnidirecional (tab switcher animado) -->
+  <!-- 01 / PROJETOS — Engenharia Omnidirecional -->
   <section id="operacao" class="oper-section" aria-labelledby="oper-heading">
     <div class="page-container">
       <div class="section-header">
@@ -302,6 +226,7 @@
             <div class="oper-body">
               <h3 class="oper-nome">{{ proj.nome }}</h3>
               <div class="oper-result">
+                <span class="oper-status oper-status--{{ proj.statusTag }}">{{ proj.status }}</span>
                 <div class="oper-result-big">
                   <span class="oper-result-num">{{ proj.numero }}</span>
                   @if (proj.unidade) {
@@ -311,7 +236,6 @@
                     <span class="oper-result-id">{{ proj.id }}</span>
                   }
                 </div>
-                <span class="oper-status oper-status--{{ proj.statusTag }}">{{ proj.status }}</span>
               </div>
               <p class="oper-resumo">
                 {{ proj.resumo }}
@@ -336,6 +260,81 @@
             }
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+  <!-- 02 / ECOSSISTEMA — Marcas em Grande Escala -->
+  <section id="marcas" class="brands-section" aria-labelledby="marcas-heading">
+    <div class="page-container">
+      <div class="section-header">
+        <div class="section-heading">
+          <p class="section-kicker">Ecossistema</p>
+          <h2 id="marcas-heading" class="section-title">As nossas marcas.</h2>
+        </div>
+        <p class="section-lead">
+          Cada marca ocupa uma camada essencial do sistema — da nuvem à privacidade, das redes privadas às telecomunicações.
+        </p>
+      </div>
+
+      <ng-template #cardContent let-marca>
+        @if (marca.logo) {
+          <div class="brand-stage" [style.background-color]="marca.stageBg">
+            <img
+              class="brand-stage-img"
+              [src]="marca.logo"
+              [alt]="marca.nome"
+              loading="eager"
+            >
+            <div class="brand-stage-overlay" aria-hidden="true"></div>
+          </div>
+        } @else {
+          <div class="brand-stage brand-stage--typo" [style.background-color]="marca.stageBg">
+            <span class="brand-typo-word">{{ marca.wordmarkLead }}<em>{{ marca.wordmarkTail }}</em></span>
+            <svg class="brand-typo-orbit" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+              <circle cx="200" cy="200" r="150" />
+              <circle cx="200" cy="200" r="112" />
+              <circle cx="200" cy="200" r="74" />
+              <path d="M200 36V364M36 200H364" />
+              <circle class="brand-typo-node" cx="200" cy="50" r="4" />
+            </svg>
+            <div class="brand-stage-overlay" aria-hidden="true"></div>
+          </div>
+        }
+
+        <div class="brand-body">
+          <h3 class="brand-title">{{ marca.nome }}</h3>
+          <button
+            type="button"
+            class="brand-toggle"
+            [attr.aria-label]="(isMarcaAberta(marca.codigo) ? 'Fechar' : 'Ver mais') + ' ' + marca.nome"
+            [attr.aria-expanded]="isMarcaAberta(marca.codigo)"
+            (click)="toggleMarca(marca.codigo)"
+          >
+            <span class="brand-toggle-icon">{{ isMarcaAberta(marca.codigo) ? '−' : '+' }}</span>
+            <span class="brand-toggle-label">Ver mais</span>
+          </button>
+          <div class="brand-collapse" [class.is-open]="isMarcaAberta(marca.codigo)">
+            <div class="brand-collapse-inner">
+              <p class="brand-description">{{ marca.descricao }}</p>
+              <div class="brand-foot">
+                <span class="brand-domain">{{ marca.dominio }}</span>
+                @if (marca.url) {
+                  <a class="brand-open" [href]="marca.url" target="_blank" rel="noopener noreferrer">Abrir site ↗</a>
+                } @else {
+                  <span class="brand-open brand-open--static">Ecossistema</span>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      </ng-template>
+
+      <div class="brands-grid">
+        @for (marca of marcas; track marca.codigo) {
+          <article class="brand-card" [class.is-open]="isMarcaAberta(marca.codigo)" [attr.aria-label]="marca.nome + ' — ' + marca.dominio">
+            <ng-container *ngTemplateOutlet="cardContent; context: { $implicit: marca }"></ng-container>
+          </article>
+        }
       </div>
     </div>
   </section>

@@ -126,7 +126,7 @@ export class Inicio {
         status: 'Em fase beta',
         statusTag: 'beta',
         arte: 'comsig',
-        resumo: 'Sistemas de comunicação off-grid com encriptação de nível militar.'
+        resumo: 'Plataforma de comunicação off-grid com encriptação de nível militar, para operações sem dependência de rede pública.'
       },
       {
         categoria: 'Computação',
@@ -137,7 +137,7 @@ export class Inicio {
         status: 'Em construção',
         statusTag: 'construcao',
         arte: 'edge',
-        resumo: 'Data center edge junto à origem dos dados, em Morro Bento.',
+        resumo: 'Data center edge junto à origem dos dados, em Morro Bento, com operação de baixa latência e soberania local.',
         detalhe: 'Parceiro: Envictus Networks'
       },
       {
@@ -148,7 +148,7 @@ export class Inicio {
         status: 'Em operação',
         statusTag: 'operacao',
         arte: 'lorawan',
-        resumo: 'Nós luanda01 e luanda02 em operação; luanda03 em construção.'
+        resumo: 'Nós luanda01 e luanda02 em operação plena; luanda03 em construção para estender a rede privada.'
       },
       {
         categoria: 'Rede',
@@ -158,7 +158,7 @@ export class Inicio {
         status: 'Em operação',
         statusTag: 'operacao',
         arte: 'vpn',
-        resumo: 'Usuários em mais de 10 países.'
+        resumo: 'Acesso remoto encriptado com IP angolano soberano, adotado por utilizadores em mais de dez países.'
       },
       {
         categoria: 'Acesso',
@@ -168,8 +168,8 @@ export class Inicio {
         status: 'Em expansão',
         statusTag: 'expansao',
         arte: 'mesh',
-        resumo: 'Redes mesh com subscrição única e múltiplos serviços.',
-        detalhe: 'Spaceall Text · Spaceall Vision · Spaceall Talk — mais de 14 km de cobertura em Luanda e em expansão.'
+        resumo: 'Redes mesh com subscrição única e múltiplos serviços — Text, Vision e Talk — numa identidade digital.',
+        detalhe: 'Mais de 14 km de cobertura em Luanda, em expansão.'
       }
     ]
   };
