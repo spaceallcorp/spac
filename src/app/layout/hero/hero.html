@@ -15,10 +15,6 @@
 
   <div class="hero-content">
     <div class="hero-meta">
-      <p class="hero-eyebrow">
-        <span class="hero-pulse" aria-hidden="true"></span>
-        SPACEALL · Engenharia Omnidirecional · Inteligência · Dados · Infraestruturas
-      </p>
       <p class="hero-loc">Luanda, Angola · 08°50′S 13°14′E</p>
     </div>
 
@@ -44,12 +40,12 @@
           Explorar marcas
           <span class="uk-margin-small-left" uk-icon="icon: arrow-down; ratio: 0.85" aria-hidden="true"></span>
         </a>
-        <a class="hero-secondary-link" routerLink="/empresa">
-          Ler o manifesto
+        <a class="hero-secondary-link" routerLink="/contacto">
+          Falar connosco
         </a>
       </div>
 
-      <div class="hero-indicators" role="tablist" aria-label="Mensagens do manifesto">
+      <div class="hero-indicators" role="tablist" aria-label="Mensagens">
         @for (message of messages; track message.description; let i = $index) {
           <button
             type="button"

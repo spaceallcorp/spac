@@ -465,27 +465,16 @@
 
 .closing-panel::before {
   position: absolute;
-  inset: 0;
-  z-index: 0;
-  background-image: url('/img/edge-cloud-spaceall.jpg');
-  background-size: cover;
-  background-position: center;
+  top: 0;
+  left: 0;
+  width: 72px;
+  height: 1px;
+  background: var(--acid);
   content: '';
-  filter: grayscale(0.35) brightness(0.5);
-}
-
-.closing-panel::after {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: radial-gradient(ellipse at 50% 40%, rgba(5, 6, 7, 0.35), rgba(5, 6, 7, 0.88));
-  content: '';
-  pointer-events: none;
 }
 
 .closing-copy {
   position: relative;
-  z-index: 2;
   max-width: 680px;
 }
 
@@ -498,7 +487,6 @@
 
 .closing-actions {
   position: relative;
-  z-index: 2;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
