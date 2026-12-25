@@ -292,12 +292,21 @@
               <span class="oper-cat-index">0{{ i + 1 }}</span>
             </div>
             <div class="oper-visual">
-              <ng-container *ngTemplateOutlet="
-                proj.arte === 'edge' ? artEdge :
-                proj.arte === 'lorawan' ? artLorawan :
-                proj.arte === 'vpn' ? artVpn :
-                proj.arte === 'mesh' ? artMesh : artComsig
-              "></ng-container>
+              @if (proj.img) {
+                <img
+                  class="oper-visual-img"
+                  [src]="proj.img"
+                  [alt]="proj.nome"
+                  loading="lazy"
+                >
+              } @else {
+                <ng-container *ngTemplateOutlet="
+                  proj.arte === 'edge' ? artEdge :
+                  proj.arte === 'lorawan' ? artLorawan :
+                  proj.arte === 'vpn' ? artVpn :
+                  proj.arte === 'mesh' ? artMesh : artComsig
+                "></ng-container>
+              }
             </div>
             <div class="oper-body">
               <h3 class="oper-nome">{{ proj.nome }}</h3>

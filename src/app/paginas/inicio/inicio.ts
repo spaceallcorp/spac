@@ -37,6 +37,7 @@ export interface ProjetoArea {
   status: string;
   statusTag: 'operacao' | 'construcao' | 'beta' | 'expansao';
   arte: 'edge' | 'lorawan' | 'vpn' | 'mesh' | 'comsig';
+  img?: string;
 }
 
 export interface AreaProjeto {
@@ -121,6 +122,7 @@ export class Inicio {
       {
         categoria: 'Software',
         nome: 'COMSigma-OS',
+        img: '/img/projetos/comsigma-os.avif',
         numero: 'B',
         unidade: 'beta',
         status: 'Em fase beta',
@@ -132,6 +134,7 @@ export class Inicio {
         categoria: 'Computação',
         nome: 'Edge DataCenters',
         id: 'spac-edc-la01',
+        img: '/img/projetos/edge-datacenters.webp',
         numero: '01',
         unidade: 'site edge',
         status: 'Em construção',
@@ -153,6 +156,7 @@ export class Inicio {
       {
         categoria: 'Rede',
         nome: 'AngolanVPN',
+        img: '/img/projetos/angolanvpn.jpg',
         numero: '+500',
         unidade: 'utilizadores',
         status: 'Em operação',
@@ -163,6 +167,7 @@ export class Inicio {
       {
         categoria: 'Acesso',
         nome: 'SpaceallID',
+        img: '/img/projetos/spaceallid.webp',
         numero: '+14 km',
         unidade: 'cobertura',
         status: 'Em expansão',
