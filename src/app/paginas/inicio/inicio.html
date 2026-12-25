@@ -248,19 +248,7 @@
         }
       </div>
 
-      <div class="oper-parceiros">
-        <div class="oper-area">
-          <div class="oper-area-head">
-            <span class="oper-area-name">Parceiros</span>
-            <span class="oper-area-tagline">Colaboração estratégica</span>
-          </div>
-          <div class="oper-parceria-list">
-            @for (par of parceiros; track par) {
-              <span class="oper-parceria">{{ par }}</span>
-            }
-          </div>
-        </div>
-      </div>
+  
     </div>
   </section>
   <!-- 02 / ECOSSISTEMA — Marcas em Grande Escala -->
@@ -278,7 +266,7 @@
 
       <ng-template #cardContent let-marca>
         @if (marca.logo) {
-          <div class="brand-stage" [style.background-color]="marca.stageBg">
+          <div class="brand-stage">
             <img
               class="brand-stage-img"
               [src]="marca.logo"
@@ -288,7 +276,7 @@
             <div class="brand-stage-overlay" aria-hidden="true"></div>
           </div>
         } @else {
-          <div class="brand-stage brand-stage--typo" [style.background-color]="marca.stageBg">
+          <div class="brand-stage brand-stage--typo">
             <span class="brand-typo-word">{{ marca.wordmarkLead }}<em>{{ marca.wordmarkTail }}</em></span>
             <svg class="brand-typo-orbit" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
               <circle cx="200" cy="200" r="150" />

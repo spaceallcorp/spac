@@ -121,7 +121,7 @@ export class Inicio {
       {
         categoria: 'Software',
         nome: 'COMSigma-OS',
-        numero: 'B',
+        numero: '',
         unidade: 'beta',
         status: 'Em fase beta',
         statusTag: 'beta',
@@ -131,19 +131,19 @@ export class Inicio {
       {
         categoria: 'Computação',
         nome: 'Edge DataCenters',
-        id: 'spac-edc-la01',
-        numero: '01',
-        unidade: 'site edge',
+        id: '',
+        numero: 'SITE SPAC-EDC-LA01',
+        unidade: '',
         status: 'Em construção',
         statusTag: 'construcao',
         arte: 'edge',
-        resumo: 'Data center edge junto à origem dos dados, em Morro Bento, com operação de baixa latência e soberania local.',
-        detalhe: 'Parceiro: Envictus Networks'
+        resumo: 'Data center edge junto à origem dos dados, na sua periferia, com operação de baixa latência e soberania local.',
+        detalhe: ''
       },
       {
         categoria: 'Rede',
         nome: 'vextn',
-        numero: '02/03',
+        numero: '03',
         unidade: 'nós em operação',
         status: 'Em operação',
         statusTag: 'operacao',
