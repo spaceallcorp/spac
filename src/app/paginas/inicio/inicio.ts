@@ -83,17 +83,6 @@ export class Inicio {
       stageBg: '#7ed957',
       descricao: 'Redes privadas de nova geração para interligar equipas, sistemas e infraestruturas sem fricção.'
     },
-    {
-      codigo: '04',
-      categoria: 'Telecomunicações',
-      nome: 'COMSigma',
-      dominio: 'Omni Telecommunications Platform',
-      stageBg: '#0d1211',
-      platform: 'Omni Telecommunications Platform',
-      wordmarkLead: 'COM',
-      wordmarkTail: 'Sigma',
-      descricao: 'Uma plataforma única de telecomunicações, pensada para unir serviços de voz, dados e conectividade numa só camada operacional.'
-    }
   ];
 
   readonly abordagem: PilarAbordagem[] = [
