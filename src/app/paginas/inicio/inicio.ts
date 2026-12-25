@@ -119,28 +119,6 @@ export class Inicio {
     tagline: 'Inteligência · Computação · Rede · Acesso',
     projetos: [
       {
-        categoria: 'Software',
-        nome: 'COMSigma-OS',
-        numero: '',
-        unidade: 'beta',
-        status: 'Em fase beta',
-        statusTag: 'beta',
-        arte: 'comsig',
-        resumo: 'Plataforma de comunicação off-grid com encriptação de nível militar, para operações sem dependência de rede pública.'
-      },
-      {
-        categoria: 'Computação',
-        nome: 'Edge DataCenters',
-        id: '',
-        numero: 'SITE SPAC-EDC-LA01',
-        unidade: '',
-        status: 'Em construção',
-        statusTag: 'construcao',
-        arte: 'edge',
-        resumo: 'Data center edge junto à origem dos dados, na sua periferia, com operação de baixa latência e soberania local.',
-        detalhe: ''
-      },
-      {
         categoria: 'Rede',
         nome: 'vextn',
         numero: '03',
@@ -159,6 +137,28 @@ export class Inicio {
         statusTag: 'operacao',
         arte: 'vpn',
         resumo: 'Acesso remoto encriptado com IP angolano soberano, adotado por utilizadores em mais de dez países.'
+      },
+      {
+        categoria: 'Computação',
+        nome: 'Edge DataCenters',
+        id: '',
+        numero: 'SITE SPAC-EDC-LA01',
+        unidade: '',
+        status: 'Em construção',
+        statusTag: 'construcao',
+        arte: 'edge',
+        resumo: 'Data center edge junto à origem dos dados, na sua periferia, com operação de baixa latência e soberania local.',
+        detalhe: ''
+      },
+      {
+        categoria: 'Software',
+        nome: 'COMSigma-OS',
+        numero: '',
+        unidade: '',
+        status: 'Em fase beta',
+        statusTag: 'beta',
+        arte: 'comsig',
+        resumo: 'Plataforma de comunicação off-grid com encriptação de nível militar, para operações sem dependência de rede pública.'
       },
       {
         categoria: 'Acesso',

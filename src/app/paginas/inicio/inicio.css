@@ -824,11 +824,11 @@
 }
 
 .oper-status--construcao {
-  color: #d8b26a;
+  color: var(--text);
 }
 
 .oper-status--beta {
-  color: #7fb4d8;
+  color: var(--text);
 }
 
 .oper-status--expansao {
