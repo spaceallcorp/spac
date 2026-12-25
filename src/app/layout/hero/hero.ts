@@ -62,7 +62,7 @@ export class Hero {
     if (typeof document === 'undefined') {
       return;
     }
-    const target = document.getElementById('marcas');
+    const target = document.getElementById('operacao');
     if (target) {
       event.preventDefault();
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });

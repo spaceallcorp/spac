@@ -115,6 +115,11 @@
   text-transform: uppercase;
 }
 
+.oper-section .section-title,
+.brands-section .section-title {
+  font-size: clamp(3rem, 6vw, 5.2rem);
+}
+
 .section-lead {
   justify-self: end;
   max-width: 420px;
