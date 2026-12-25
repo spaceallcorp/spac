@@ -174,18 +174,6 @@ export class Inicio {
     ]
   };
 
-  readonly unidadesNegocio: ProjetoArea[] = [
-    {
-      categoria: 'Desenvolvimento & Web Hosting',
-      nome: 'Fluxodigital',
-      numero: '01',
-      unidade: 'unidade',
-      status: '',
-      statusTag: 'operacao',
-      arte: 'comsig',
-      resumo: 'Desenvolvimento de software e web hosting.'
-    }
-  ];
 
   readonly parceiros = [
     'Envictus Networks',

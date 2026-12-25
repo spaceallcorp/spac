@@ -321,30 +321,6 @@
         }
       </div>
 
-      <div class="oper-unidades">
-        <div class="oper-area">
-          <div class="oper-area-head">
-            <span class="oper-area-name">Unidades de Negócio</span>
-            <span class="oper-area-tagline">Operação estruturada</span>
-          </div>
-          <div class="oper-items">
-            @for (un of unidadesNegocio; track un.nome) {
-              <article class="oper-item">
-                <span class="oper-categoria">{{ un.categoria }}</span>
-                <h3 class="oper-nome">{{ un.nome }}</h3>
-                <p class="oper-resumo">{{ un.resumo }}</p>
-                <div class="oper-result">
-                  <div class="oper-result-big">
-                    <span class="oper-result-num">{{ un.numero }}</span>
-                    <span class="oper-result-unit">{{ un.unidade }}</span>
-                  </div>
-                </div>
-              </article>
-            }
-          </div>
-        </div>
-      </div>
-
       <div class="oper-parceiros">
         <div class="oper-area">
           <div class="oper-area-head">
